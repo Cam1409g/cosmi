@@ -2,7 +2,6 @@ package com.cosmi.controller;
 
 import com.cosmi.domain.Usuario;
 import com.cosmi.service.UsuarioService;
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
@@ -10,10 +9,7 @@ import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -28,29 +24,6 @@ public class AuthController {
     public String login(Model model) {
         model.addAttribute("usuario", new Usuario());
         return "acceso";
-    }
-
-    @PostMapping("/login")
-    public String autenticar(@RequestParam String correo,
-            @RequestParam String contrasena,
-            HttpSession session,
-            RedirectAttributes redirectAttributes) {
-        Usuario usuario = usuarioService.autenticar(correo, contrasena);
-        if (usuario == null) {
-            redirectAttributes.addFlashAttribute("error",
-                    messageSource.getMessage("error.login", null, Locale.getDefault()));
-            return "redirect:/login";
-        }
-        session.setAttribute("idUsuario", usuario.getIdUsuario());
-        session.setAttribute("nombreUsuario", usuario.getNombre());
-        session.setAttribute("rolUsuario", usuario.getRol().name());
-        return "redirect:/";
-    }
-
-    @GetMapping("/logout")
-    public String salir(HttpSession session) {
-        session.invalidate();
-        return "redirect:/";
     }
 
     // http://localhost:8080/registro

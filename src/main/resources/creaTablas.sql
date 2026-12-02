@@ -35,7 +35,6 @@ create table usuario (
   contrasena VARCHAR(512) NOT NULL,
   telefono VARCHAR(25),
   tipo_piel VARCHAR(20),
-  rol VARCHAR(20) NOT NULL DEFAULT 'CLIENTE',
   activo boolean NOT NULL DEFAULT TRUE,
   fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -126,12 +125,46 @@ create table detalle_pedido (
   foreign key fk_detpedido_producto (id_producto) references producto(id_producto))
   ENGINE = InnoDB;
 
+-- Tabla de roles
+create table rol (
+  id_rol INT NOT NULL AUTO_INCREMENT,
+  rol varchar(25) NOT NULL unique,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  primary key (id_rol))
+  ENGINE = InnoDB;
+
+-- Tabla de relación entre usuarios y roles
+create table usuario_rol (
+  id_usuario int not null,
+  id_rol INT NOT NULL,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_usuario,id_rol),
+  foreign key fk_usuarioRol_usuario (id_usuario) references usuario(id_usuario),
+  foreign key fk_usuarioRol_rol (id_rol) references rol(id_rol))
+  ENGINE = InnoDB;
+
+-- Tabla de rutas
+CREATE TABLE ruta (
+    id_ruta INT AUTO_INCREMENT NOT NULL,
+    ruta VARCHAR(255) NOT NULL,
+    id_rol INT NULL,
+    requiere_rol boolean NOT NULL DEFAULT TRUE,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CHECK ((requiere_rol = TRUE AND id_rol IS NOT NULL) OR (requiere_rol = FALSE AND id_rol IS NULL)),
+    PRIMARY KEY (id_ruta),
+    UNIQUE (ruta),
+    FOREIGN KEY (id_rol) REFERENCES rol(id_rol)
+) ENGINE = InnoDB;
+
 -- --- Sección de Inserción de Datos ---
 
 -- Inserción de usuarios (claves: admin123 y cliente123)
-INSERT INTO usuario (nombre, apellidos, correo, contrasena, tipo_piel, rol, activo) VALUES
-('Admin', 'Cosmi', 'admin@cosmi.com', '$2a$10$ehERQZGeOC.CrTMmO3vSwOGeEN9NcumTz4jh19oLhaxFwFF5yDgXm', NULL, 'ADMIN', true),
-('Cliente', 'Prueba', 'cliente@cosmi.com', '$2a$10$lFQXYFfv33Vr6PwC4SzVq.CbdgV.L44TuJWKt8H4INCPEzvY0m.6q', NULL, 'CLIENTE', true);
+INSERT INTO usuario (nombre, apellidos, correo, contrasena, tipo_piel, activo) VALUES
+('Admin', 'Cosmi', 'admin@cosmi.com', '$2a$10$ehERQZGeOC.CrTMmO3vSwOGeEN9NcumTz4jh19oLhaxFwFF5yDgXm', NULL, true),
+('Cliente', 'Prueba', 'cliente@cosmi.com', '$2a$10$lFQXYFfv33Vr6PwC4SzVq.CbdgV.L44TuJWKt8H4INCPEzvY0m.6q', NULL, true);
 
 -- Inserción de categorías
 INSERT INTO categoria (nombre, descripcion, activo) VALUES
@@ -152,3 +185,27 @@ INSERT INTO producto (id_categoria, nombre, descripcion, precio, existencias, im
 (1, 'Máscara de pestañas', 'Volumen y definición', 6900, 5, 'https://plus.unsplash.com/premium_photo-1678377960130-bb70ffeb1cd8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', 'todas', true),
 (3, 'Shampoo nutritivo', 'Para cabello seco', 6500, 18, 'https://images.unsplash.com/photo-1786725009844-3daea6bd1fb0?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', 'todas', true),
 (4, 'Crema corporal de karité', 'Piel suave por 24 horas', 10900, 10, 'https://aromas.co.cr/cdn/shop/files/LifestyleWebsite_0012s_0001_JHC_2291-Edit.jpg?v=1775831079&width=3840', 'normal', true);
+
+-- Inserción de roles
+insert into rol (rol) values ('ADMIN'), ('CLIENTE');
+
+-- Asignación de roles a usuarios (el admin también puede comprar)
+insert into usuario_rol (id_usuario, id_rol) values
+ (1,1), (1,2), (2,2);
+
+-- Inserción de rutas con roles específicos
+INSERT INTO ruta (ruta, id_rol) VALUES
+('/admin/**', 1),
+('/carrito/**', 2),
+('/pedido/**', 2);
+
+-- Inserción de rutas que no requieren rol
+INSERT INTO ruta (ruta,requiere_rol) VALUES
+('/',false),
+('/consultas/**',false),
+('/registro',false),
+('/acceso_denegado',false),
+('/error/**',false),
+('/css/**',false),
+('/js/**',false),
+('/webjars/**',false);

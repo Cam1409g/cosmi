@@ -22,13 +22,15 @@
             <a th:href="@{/consultas/listado}" th:classappend="${seccion == 'catalogo'} ? 'activo'"
                th:text="#{plantilla.catalogo}">Catálogo</a>
             <a th:href="@{/carrito}" class="btn-carrito" th:text="#{plantilla.carrito}">Carrito</a>
-            <th:block th:if="${session.nombreUsuario != null}">
-                <a th:if="${session.rolUsuario == 'ADMIN'}" th:href="@{/admin/inventario}"
+            <th:block sec:authorize="isAuthenticated()">
+                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/admin/inventario}"
                    th:text="#{plantilla.admin}">Administración</a>
                 <span class="saludo" th:text="#{plantilla.saludo} + ' ' + ${session.nombreUsuario}">Hola,</span>
-                <a th:href="@{/logout}" class="link-salir" th:text="#{plantilla.salir}">Salir</a>
+                <form method="post" th:action="@{/logout}" class="form-salir">
+                    <button type="submit" class="link-salir" th:text="#{plantilla.salir}">Salir</button>
+                </form>
             </th:block>
-            <a th:if="${session.nombreUsuario == null}" th:href="@{/login}"
+            <a sec:authorize="!isAuthenticated()" th:href="@{/login}"
                th:classappend="${seccion == 'acceso'} ? 'activo'"
                th:text="#{plantilla.iniciarSesion}">Iniciar sesión</a>
         </nav>

@@ -2,7 +2,8 @@ package com.cosmi.controller;
 
 import com.cosmi.domain.Pedido;
 import com.cosmi.service.PedidoService;
-import jakarta.servlet.http.HttpSession;
+import com.cosmi.service.UsuarioService;
+import org.springframework.security.core.Authentication;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
@@ -21,10 +22,11 @@ public class PedidoController {
 
     private final PedidoService pedidoService;
     private final MessageSource messageSource;
+    private final UsuarioService usuarioService;
 
     @PostMapping("/confirmar")
-    public String confirmar(HttpSession session, RedirectAttributes redirectAttributes) {
-        Integer idUsuario = (Integer) session.getAttribute("idUsuario");
+    public String confirmar(Authentication authentication, RedirectAttributes redirectAttributes) {
+        Integer idUsuario = usuarioService.getIdUsuario(authentication.getName());
         if (idUsuario == null) {
             return "redirect:/login";
         }
@@ -45,8 +47,8 @@ public class PedidoController {
     }
 
     @GetMapping("/confirmacion/{idPedido}")
-    public String confirmacion(@PathVariable Integer idPedido, HttpSession session, Model model) {
-        Integer idUsuario = (Integer) session.getAttribute("idUsuario");
+    public String confirmacion(@PathVariable Integer idPedido, Authentication authentication, Model model) {
+               Integer idUsuario = usuarioService.getIdUsuario(authentication.getName());
         if (idUsuario == null) {
             return "redirect:/login";
         }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
         <header th:replace="~{general/fragmentos :: header('acceso')}"></header>
@@ -13,16 +14,16 @@
                         <h1 th:text="#{login.titulo}">Iniciar sesión</h1>
 
                         <div th:if="${todoOk != null}" class="aviso aviso-ok" th:text="${todoOk}"></div>
-                        <div th:if="${error != null}" class="aviso aviso-error" th:text="${error}"></div>
+                        <div th:if="${param.error != null}" class="aviso aviso-error" th:text="#{error.login}"></div>
 
                         <form th:action="@{/login}" method="post">
                             <div class="campo">
                                 <label class="form-label" for="correoLogin" th:text="#{login.correo}">Correo electrónico</label>
-                                <input type="email" id="correoLogin" name="correo" class="form-control" required>
+                                <input type="email" id="correoLogin" name="username" class="form-control" required>
                             </div>
                             <div class="campo">
                                 <label class="form-label" for="contrasenaLogin" th:text="#{login.contrasena}">Contraseña</label>
-                                <input type="password" id="contrasenaLogin" name="contrasena" class="form-control" required>
+                                <input type="password" id="contrasenaLogin" name="password" class="form-control" required>
                             </div>
                             <button type="submit" class="btn-cosmi w-100" th:text="#{accion.entrar}">Entrar</button>
                         </form>
