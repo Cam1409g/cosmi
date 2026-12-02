@@ -1,9 +1,9 @@
 package com.cosmi.domain;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -34,8 +34,15 @@ public class Usuario {
 
     private String tipoPiel;
 
-    @Enumerated(EnumType.STRING)
-    private Rol rol = Rol.CLIENTE;
+    
+    // Relación Many-to-Many con la entidad Rol
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "usuario_rol",
+            joinColumns = @JoinColumn(name = "id_usuario"),
+            inverseJoinColumns = @JoinColumn(name = "id_rol")
+    )
+    private Set<Rol> roles = new HashSet<>();
 
     private boolean activo = true;
 }

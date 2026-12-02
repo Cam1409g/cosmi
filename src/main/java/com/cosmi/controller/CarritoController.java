@@ -3,12 +3,13 @@ package com.cosmi.controller;
 import com.cosmi.domain.Carrito;
 import com.cosmi.domain.DetalleCarrito;
 import com.cosmi.service.CarritoService;
-import jakarta.servlet.http.HttpSession;
+import com.cosmi.service.UsuarioService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,11 +25,12 @@ public class CarritoController {
 
     private final CarritoService carritoService;
     private final MessageSource messageSource;
+    private final UsuarioService usuarioService;
 
     // http://localhost:8080/carrito
     @GetMapping
-    public String ver(HttpSession session, Model model) {
-        Integer idUsuario = (Integer) session.getAttribute("idUsuario");
+    public String ver(Authentication authentication, Model model) {
+        Integer idUsuario = usuarioService.getIdUsuario(authentication.getName());
         if (idUsuario == null) {
             return "redirect:/login";
         }
@@ -45,8 +47,8 @@ public class CarritoController {
     @PostMapping("/agregar")
     public String agregar(@RequestParam Integer idProducto,
             @RequestParam(defaultValue = "1") int cantidad,
-            HttpSession session, RedirectAttributes redirectAttributes) {
-        Integer idUsuario = (Integer) session.getAttribute("idUsuario");
+            Authentication authentication, RedirectAttributes redirectAttributes) {
+        Integer idUsuario = usuarioService.getIdUsuario(authentication.getName());
         if (idUsuario == null) {
             return "redirect:/login";
         }
@@ -69,8 +71,8 @@ public class CarritoController {
     @PostMapping("/actualizar")
     public String actualizar(@RequestParam Integer idDetalle,
             @RequestParam int cantidad,
-            HttpSession session, RedirectAttributes redirectAttributes) {
-        Integer idUsuario = (Integer) session.getAttribute("idUsuario");
+            Authentication authentication, RedirectAttributes redirectAttributes) {
+        Integer idUsuario = usuarioService.getIdUsuario(authentication.getName());
         if (idUsuario == null) {
             return "redirect:/login";
         }
@@ -92,8 +94,8 @@ public class CarritoController {
 
     @PostMapping("/quitar")
     public String quitar(@RequestParam Integer idDetalle,
-            HttpSession session, RedirectAttributes redirectAttributes) {
-        Integer idUsuario = (Integer) session.getAttribute("idUsuario");
+            Authentication authentication, RedirectAttributes redirectAttributes) {
+        Integer idUsuario = usuarioService.getIdUsuario(authentication.getName());
         if (idUsuario == null) {
             return "redirect:/login";
         }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
         <header th:replace="~{general/fragmentos :: header('catalogo')}"></header>
@@ -37,7 +38,7 @@
                     <p th:if="${producto.descripcion != null and !producto.descripcion.isBlank()}">[[${producto.descripcion}]]</p>
                     <p th:unless="${producto.descripcion != null and !producto.descripcion.isBlank()}" class="text-muted">[[#{detalle.sinDescripcion}]]</p>
 
-                    <form th:if="${session.idUsuario != null}" th:action="@{/carrito/agregar}" method="post">
+                    <form sec:authorize="isAuthenticated()" th:action="@{/carrito/agregar}" method="post">
                         <label for="cantidad" class="form-label small fw-semibold">[[#{detalle.cantidad}]]</label>
                         <div class="d-flex gap-2">
                             <input type="hidden" name="idProducto" th:value="${producto.idProducto}"/>
@@ -48,7 +49,7 @@
                             </button>
                         </div>
                     </form>
-                    <a th:if="${session.idUsuario == null}" th:href="@{/login}" class="btn-cosmi d-inline-block">[[#{detalle.iniciarSesion}]]</a>
+                    <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn-cosmi d-inline-block">[[#{detalle.iniciarSesion}]]</a>
                 </div>
             </div>
         </main>

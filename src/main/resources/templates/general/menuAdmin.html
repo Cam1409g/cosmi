@@ -7,6 +7,8 @@
         <a th:href="@{/admin/inventario}" th:classappend="${seccion == 'inventario'} ? 'activo'">[[#{sidebar.inventario}]]</a>
         <a th:href="@{/admin/pedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">[[#{sidebar.pedidos}]]</a>
         <a th:href="@{/}">[[#{sidebar.verTienda}]]</a>
-        <a th:href="@{/logout}">[[#{sidebar.cerrarSesion}]]</a>
+        <form method="post" th:action="@{/logout}">
+            <button type="submit">[[#{sidebar.cerrarSesion}]]</button>
+        </form>
     </nav>
 </aside>

@@ -2,8 +2,9 @@ package com.cosmi.service;
 
 import com.cosmi.domain.Rol;
 import com.cosmi.domain.Usuario;
+import com.cosmi.repository.RolRepository;
 import com.cosmi.repository.UsuarioRepository;
-import java.util.Set;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,9 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class UsuarioService {
 
-    private static final Set<String> TIPOS_PIEL = Set.of("seca", "grasa", "mixta", "normal", "sensible");
-
     private final UsuarioRepository usuarioRepository;
+    private final RolRepository rolRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Transactional(readOnly = true)
@@ -23,28 +23,30 @@ public class UsuarioService {
         return usuarioRepository.existsByCorreo(correo);
     }
 
+    //Se busca el id del usuario que inició sesión, por medio de su correo
     @Transactional(readOnly = true)
-    public Usuario autenticar(String correo, String contrasena) {
-        Usuario usuario = usuarioRepository.findByCorreo(correo).orElse(null);
-        if (usuario == null || !usuario.isActivo()) {
-            return null;
-        }
-        if (!passwordEncoder.matches(contrasena, usuario.getContrasena())) {
-            return null;
-        }
-        return usuario;
+    public Integer getIdUsuario(String correo) {
+        return usuarioRepository.findByCorreo(correo).get().getIdUsuario();
     }
 
     @Transactional
     public Usuario registrar(Usuario u) {
         u.setIdUsuario(null);
-        u.setRol(Rol.CLIENTE);
         u.setActivo(true);
 
-        String tipo = u.getTipoPiel() == null ? "" : u.getTipoPiel().trim().toLowerCase();
-        u.setTipoPiel(TIPOS_PIEL.contains(tipo) ? tipo : null);
+        //Si no se escogió un tipo de piel, se guarda vacío
+        if (u.getTipoPiel() != null && u.getTipoPiel().isBlank()) {
+            u.setTipoPiel(null);
+        }
 
         u.setContrasena(passwordEncoder.encode(u.getContrasena()));
+
+        //Si se está creando el usuario, se le asigna el rol por defecto "CLIENTE"
+        Optional<Rol> rolOpt = rolRepository.findByRol("CLIENTE");
+        if (rolOpt.isEmpty()) {
+            throw new RuntimeException("Rol no encontrado.");
+        }
+        u.getRoles().add(rolOpt.get());
         return usuarioRepository.save(u);
     }
 }
