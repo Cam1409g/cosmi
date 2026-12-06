@@ -1,7 +1,4 @@
-/* ==========================================================
-   Cosmi · estilos globales (paleta y tipografía del prototipo de Figma)
-   Se carga DESPUÉS de Bootstrap para sobrescribir sus colores.
-   ========================================================== */
+/* Estilos de Cosmi con la paleta del prototipo de Figma, se carga después de Bootstrap */
 :root {
     --ink: #2b2326;
     --muted: #6b5a5f;
@@ -162,9 +159,41 @@ a:hover { color: var(--bordo-oscuro); }
 .ajuste .form-control { width: 76px; height: 36px; text-align: left; }
 .ajuste button { padding: 8px 16px; font-size: 13px; }
 
+/* ---------- Inicio y catálogo ---------- */
+.categoria-card { display: block; background: var(--white); border: 1px solid var(--borde-card);
+    border-radius: 14px; padding: 22px 18px; font-weight: 600; color: var(--ink); }
+.categoria-card:hover { border-color: var(--bordo); color: var(--bordo); }
+
+.producto-card { display: block; height: 100%; background: var(--white); border: 1px solid var(--borde-card);
+    border-radius: 12px; overflow: hidden; color: var(--ink); }
+.producto-card:hover { border-color: var(--bordo); color: var(--ink); }
+.producto-foto { background: var(--placeholder); height: 170px; display: flex; align-items: center; justify-content: center; }
+.producto-foto img { width: 100%; height: 100%; object-fit: cover; }
+.producto-info { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.producto-etiqueta { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--salvia); }
+.producto-nombre { font-size: 14px; font-weight: 600; }
+.producto-precio { font-size: 14px; }
+.producto-agotado { font-size: 12px; font-weight: 600; color: var(--err); }
+
+.form-check-input:checked { background-color: var(--bordo); border-color: var(--bordo); }
+
+/* ---------- Detalle ---------- */
+.detalle-foto { background: var(--placeholder); border-radius: 14px; height: 420px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; }
+.detalle-foto img { width: 100%; height: 100%; object-fit: cover; }
+.etiqueta-piel { background: var(--ok-bg); color: var(--ok); font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.etiqueta-quedan { background: var(--err-bg); color: var(--err); font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+
+/* ---------- Acciones tipo link en las tablas del admin ---------- */
+.link-accion { background: none; border: 0; padding: 0; font-weight: 600; font-size: 13px; color: var(--ink); cursor: pointer; }
+.link-accion:hover { text-decoration: underline; }
+.link-peligro { color: var(--err); }
+.link-ok { color: var(--ok); }
+
 @media (max-width: 768px) {
     .admin-layout { flex-direction: column; }
     .admin-sidebar { width: 100%; }
     .hero h1 { font-size: 38px; }
     .cosmi-nav { height: auto; padding: 14px 0; }
 }
+

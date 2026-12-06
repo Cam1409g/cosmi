@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Esta es la página del perfil del usuario del sitio web Cosmi -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+
+    <body>
+        <header th:replace="~{general/fragmentos :: header('perfil')}"/>
+
+        <section th:replace="~{usuario/fragmentos :: modifica}"/>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"/>
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>

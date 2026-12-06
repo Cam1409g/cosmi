@@ -1,0 +1,49 @@
+<!-- 1 Fragmento que se utiliza para modificar el perfil del usuario -->
+<section th:fragment="modifica">
+    <div class="row py-2 justify-content-center">
+        <div class="col-md-3">
+            <form method="POST" th:action="@{/usuario/guardar}" th:object="${usuario}" class="was-validated">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>[[#{usuario.perfil}]]</h4>
+                    </div>
+                    <div class="card-body">
+                        <input type="hidden" name="idUsuario" th:field="*{idUsuario}"/>
+                        <div class="mb-3">
+                            <label>[[#{usuario.correo}]]</label>
+                            <input type="email" class="form-control" name="correo" th:field="*{correo}" readonly="true"/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.nombre}]]</label>
+                            <input type="text" class="form-control" name="nombre" maxlength="30" th:field="*{nombre}" required="true"/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.apellidos}]]</label>
+                            <input type="text" class="form-control" name="apellidos" maxlength="50" th:field="*{apellidos}"/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.telefono}]]</label>
+                            <input type="tel" class="form-control" name="telefono" maxlength="25" th:field="*{telefono}"/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.tipoPiel}]]</label>
+                            <select class="form-select" name="tipoPiel" th:field="*{tipoPiel}">
+                                <option th:value="''" th:text="#{registro.tipoPiel.seleccionar}">Seleccionar…</option>
+                                <option th:value="'seca'" th:text="#{piel.seca}">Seca</option>
+                                <option th:value="'grasa'" th:text="#{piel.grasa}">Grasa</option>
+                                <option th:value="'mixta'" th:text="#{piel.mixta}">Mixta</option>
+                                <option th:value="'normal'" th:text="#{piel.normal}">Normal</option>
+                                <option th:value="'sensible'" th:text="#{piel.sensible}">Sensible</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-footer text-end">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> [[#{accion.guardar}]]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
