@@ -27,6 +27,9 @@
                             </div>
                             <button type="submit" class="btn-cosmi w-100" th:text="#{accion.entrar}">Entrar</button>
                         </form>
+                        <p class="mt-3 mb-0 text-center">
+                            <a th:href="@{/registro/recordar}" th:text="#{login.olvido}">Olvidé mi contraseña</a>
+                        </p>
                     </section>
                 </div>
 
@@ -38,7 +41,7 @@
                         <div th:if="${#fields.hasErrors('${usuario.*}')}" class="aviso aviso-error"
                              th:text="#{registro.error.campos}">Por favor completa todos los campos obligatorios.</div>
 
-                        <form th:action="@{/registro}" th:object="${usuario}" method="post" novalidate>
+                        <form th:action="@{/registro}" th:object="${usuario}" method="post" novalidate>   
                             <div class="row">
                                 <div class="col-md-6 campo">
                                     <label class="form-label" for="nombre" th:text="#{registro.nombre}">Nombre</label>

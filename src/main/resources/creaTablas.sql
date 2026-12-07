@@ -159,6 +159,17 @@ CREATE TABLE ruta (
     FOREIGN KEY (id_rol) REFERENCES rol(id_rol)
 ) ENGINE = InnoDB;
 
+-- Tabla de constantes de la aplicación
+CREATE TABLE constante (
+    id_constante INT AUTO_INCREMENT NOT NULL,
+    atributo VARCHAR(25) NOT NULL,
+    valor VARCHAR(150) NOT NULL,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_constante),
+    UNIQUE (atributo))
+    ENGINE = InnoDB;
+
 -- --- Sección de Inserción de Datos ---
 
 -- Inserción de usuarios (claves: admin123 y cliente123)
@@ -211,4 +222,10 @@ INSERT INTO ruta (ruta,requiere_rol) VALUES
 ('/error/**',false),
 ('/css/**',false),
 ('/js/**',false),
-('/webjars/**',false);
+('/webjars/**',false),
+('/registro/**', false);
+
+-- Inserción de constantes de la aplicación
+-- servidor.http: dirección del sitio, se usa en el enlace del correo de recuperar contraseña
+INSERT INTO constante (atributo,valor) VALUES
+('servidor.http','http://localhost:8080');

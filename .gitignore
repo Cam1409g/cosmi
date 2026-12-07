@@ -5,3 +5,5 @@ uploads/
 *.log
 
 *firebase-adminsdk*.json
+
+config-local.properties

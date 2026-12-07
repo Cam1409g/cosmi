@@ -34,7 +34,6 @@ public class Usuario {
     private String tipoPiel;
 
     
-    // Relación Many-to-Many con la entidad Rol
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "usuario_rol",

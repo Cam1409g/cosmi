@@ -26,7 +26,6 @@ public class UsuarioService {
         return usuarioRepository.existsByCorreo(correo);
     }
 
-    //Se busca el id del usuario que inició sesión, por medio de su correo
     @Transactional(readOnly = true)
     public Integer getIdUsuario(String correo) {
         return usuarioRepository.findByCorreo(correo).get().getIdUsuario();
@@ -37,14 +36,12 @@ public class UsuarioService {
         u.setIdUsuario(null);
         u.setActivo(true);
 
-        //Si no se escogió un tipo de piel, se guarda vacío
         if (u.getTipoPiel() != null && u.getTipoPiel().isBlank()) {
             u.setTipoPiel(null);
         }
 
         u.setContrasena(passwordEncoder.encode(u.getContrasena()));
-
-        //Si se está creando el usuario, se le asigna el rol por defecto "CLIENTE"
+        
         Optional<Rol> rolOpt = rolRepository.findByRol("CLIENTE");
         if (rolOpt.isEmpty()) {
             throw new RuntimeException("Rol no encontrado.");
@@ -53,10 +50,6 @@ public class UsuarioService {
         return usuarioRepository.save(u);
     }
     
-        //-------------------------------------------------------------
-    // Mi perfil
-    //-------------------------------------------------------------
-    //Solo entrega al usuario que inició sesión (o a cualquiera si quien consulta es administrador)
     @Transactional(readOnly = true)
     public Optional<Usuario> getUsuario(Integer idUsuario) {
         // Obtención del usuario autenticado
@@ -72,21 +65,17 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public Integer getIdUsuarioActual() {
-        // Obtención del usuario autenticado
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         return getIdUsuario(auth.getName());
     }
 
-    //Solo se cambian los datos del perfil del usuario que inició sesión
     @Transactional
     public void actualizarPerfil(Usuario datos) {
-        // Obtención del usuario autenticado
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioRepository.findByCorreo(auth.getName()).get();
         usuario.setNombre(datos.getNombre());
         usuario.setApellidos(datos.getApellidos());
         usuario.setTelefono(datos.getTelefono());
-        //Si no se escogió un tipo de piel, se guarda vacío
         if (datos.getTipoPiel() == null || datos.getTipoPiel().isBlank()) {
             usuario.setTipoPiel(null);
         } else {
@@ -95,4 +84,28 @@ public class UsuarioService {
         usuarioRepository.save(usuario);
     }
     
+    //-------------------------------------------------------------
+    // Recordar contraseña (igual que en tienda: clave temporal + usuario inactivo)
+    //-------------------------------------------------------------
+    @Transactional(readOnly = true)
+    public Optional<Usuario> getUsuarioPorCorreo(String correo) {
+        return usuarioRepository.findByCorreo(correo);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Usuario> getUsuarioPorCorreoYContrasena(String correo,
+            String contrasena) {
+        return usuarioRepository.findByCorreoAndContrasena(correo, contrasena);
+    }
+
+    @Transactional
+    public Usuario save(Usuario usuario, boolean encriptaClave) {
+        //Se valida que la clave venga con valor...
+        if (usuario.getContrasena() == null || usuario.getContrasena().isBlank()) {
+            throw new IllegalArgumentException("La contraseña es obligatoria.");
+        }
+        //La primera vez como es activación no se encripta...
+        usuario.setContrasena(encriptaClave ? passwordEncoder.encode(usuario.getContrasena()) : usuario.getContrasena());
+        return usuarioRepository.save(usuario);
+    }
 }
