@@ -79,4 +79,23 @@ Se implementan **11 de las 20 historias (55%)**, incluidas **las 10 de prioridad
 - Prototipo en Figma: Prop-Cosmi
 - Video de defensa del Avance 2: pendiente
 
+
+## Avance 3: historias de Susana
+
+| Historia | Funcionalidad | Integrante | Estado |
+|---|---|---|---|
+| HU2 | Recuperar contraseña por correo ("Olvidé mi contraseña") | Susana | Implementada |
+| HU11 | Perfil del cliente: ver y editar sus datos y su tipo de piel | Susana | Implementada |
+
+### HU11: Mi perfil
+El cliente entra a **Mi perfil** (`/usuario/perfil`) y puede ver y editar su nombre, apellidos, teléfono y tipo de piel (seca, grasa, mixta, normal o sensible). El correo se muestra pero no se puede cambiar. Solo puede editar sus propios datos, porque el sistema usa el usuario que inició sesión. Las rutas requieren el rol CLIENTE.
+
+### HU2: Recuperar contraseña
+1. En el login, el enlace **Olvidé mi contraseña** lleva a `/registro/recordar`.
+2. El usuario escribe su correo. Si existe, el sistema genera una clave temporal aleatoria de 40 caracteres, la guarda como contraseña, deja al usuario inactivo y envía por correo un enlace `/registro/activacion/{correo}/{clave}`.
+3. Al abrir el enlace, el usuario escribe su contraseña nueva (mínimo 6 caracteres). El sistema la guarda encriptada y reactiva la cuenta.
+4. Luego inicia sesión con la contraseña nueva.
+
+Se sigue el mismo diseño del proyecto del profesor (`RegistroController`, `RegistroService`, `CorreoService`, dirección del servidor en la tabla `constante`). Diferencias: el enlace usa el correo en lugar de `username`, porque Cosmi inicia sesión con el correo. Además, si el correo no puede enviarse, la cuenta vuelve a su estado anterior para no quedar bloqueada, y un usuario desactivado por un administrador no puede reactivarse con esta opción.
+
 Firmado: Reyes Jiménez Britzel Valeria, Castro Sánchez Geovanna Jazmín, Rodríguez Marchena Camila María, Fallas Fallas María Susana. 5-11-2026.
