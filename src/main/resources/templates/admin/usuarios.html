@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- HU19: administración de usuarios -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <div class="admin-layout">
+
+            <aside th:replace="~{general/menuAdmin :: sidebar('usuarios')}"></aside>
+
+            <main class="admin-main">
+                <h1>[[#{adminUsuario.titulo}]]</h1>
+
+                <div th:if="${#lists.isEmpty(usuarios)}" class="alert alert-info">
+                    [[#{adminUsuario.vacio}]]
+                </div>
+
+                <div th:unless="${#lists.isEmpty(usuarios)}" class="tabla-wrap">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>[[#{usuario.nombre}]]</th>
+                                <th>[[#{usuario.correo}]]</th>
+                                <th>[[#{adminUsuario.rol}]]</th>
+                                <th>[[#{adminUsuario.estado}]]</th>
+                                <th>[[#{pedido.acciones}]]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="u : ${usuarios}" th:classappend="${!u.activo} ? 'fila-agotado'">
+                                <td class="producto" th:text="${u.nombre}">Nombre</td>
+                                <td th:text="${u.correo}">correo@cosmi.com</td>
+                                <td><strong th:text="${u.rol}">CLIENTE</strong></td>
+                                <td>
+                                    <span class="estado-ok" th:if="${u.activo}">[[#{adminUsuario.activo}]]</span>
+                                    <span class="estado-agotado" th:unless="${u.activo}">[[#{adminUsuario.inactivo}]]</span>
+                                </td>
+                                <td>
+                                    <!-- El administrador no puede modificar su propia cuenta -->
+                                    <span th:if="${u.correo == correoActual}">[[#{adminUsuario.usted}]]</span>
+
+                                    <div class="d-flex gap-2 align-items-center" th:unless="${u.correo == correoActual}">
+                                        <form th:action="@{/admin/usuarios/rol}" method="post" class="d-flex gap-2">
+                                            <input type="hidden" name="idUsuario" th:value="${u.idUsuario}"/>
+                                            <select name="rol" class="form-select form-select-sm" style="width:130px;">
+                                                <option value="CLIENTE" th:selected="${u.rol == 'CLIENTE'}">CLIENTE</option>
+                                                <option value="ADMIN" th:selected="${u.rol == 'ADMIN'}">ADMIN</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-primary">
+                                                <i class="fa-solid fa-floppy-disk"></i> [[#{adminUsuario.cambiarRol}]]
+                                            </button>
+                                        </form>
+
+                                        <form th:action="@{/admin/usuarios/estado}" method="post">
+                                            <input type="hidden" name="idUsuario" th:value="${u.idUsuario}"/>
+                                            <button type="submit" class="btn btn-sm btn-danger" th:if="${u.activo}">
+                                                <i class="fa-solid fa-user-slash"></i> [[#{adminUsuario.desactivar}]]
+                                            </button>
+                                            <button type="submit" class="btn btn-sm btn-success" th:unless="${u.activo}">
+                                                <i class="fa-solid fa-user-check"></i> [[#{adminUsuario.activar}]]
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>
