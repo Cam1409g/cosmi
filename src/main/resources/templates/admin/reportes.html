@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- HU20: reportes de ventas por fechas -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <div class="admin-layout">
+
+            <aside th:replace="~{general/menuAdmin :: sidebar('reportes')}"></aside>
+
+            <main class="admin-main">
+                <h1>[[#{reporte.titulo}]]</h1>
+
+                <!-- Filtro por rango de fechas -->
+                <form th:action="@{/admin/reportes}" method="get" class="row g-3 align-items-end mb-4">
+                    <div class="col-auto">
+                        <label for="desde" class="form-label">[[#{reporte.desde}]]</label>
+                        <input type="date" id="desde" name="desde" class="form-control" th:value="${desde}" required/>
+                    </div>
+                    <div class="col-auto">
+                        <label for="hasta" class="form-label">[[#{reporte.hasta}]]</label>
+                        <input type="date" id="hasta" name="hasta" class="form-control" th:value="${hasta}" required/>
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i> [[#{reporte.generar}]]
+                        </button>
+                    </div>
+                </form>
+
+                <th:block th:if="${hayDatos}">
+                    <!-- Tarjetas de resumen -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="stat">
+                                <span class="titulo">[[#{reporte.totalVendido}]]</span>
+                                <strong>&#8353;[[${#numbers.formatDecimal(totalVendido, 1, 'COMMA', 2, 'POINT')}]]</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat">
+                                <span class="titulo">[[#{reporte.cantidadPedidos}]]</span>
+                                <strong>[[${cantidadPedidos}]]</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top 5 de productos -->
+                    <h2 class="h4 mt-4">[[#{reporte.top5}]]</h2>
+
+                    <div th:if="${#lists.isEmpty(top)}" class="alert alert-info">
+                        [[#{reporte.sinVentas}]]
+                    </div>
+
+                    <div th:unless="${#lists.isEmpty(top)}" class="tabla-wrap">
+                        <table class="tabla">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>[[#{inventario.producto}]]</th>
+                                    <th style="text-align:center;">[[#{reporte.unidades}]]</th>
+                                    <th>[[#{reporte.ingresos}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="t, fila : ${top}">
+                                    <td th:text="${fila.count}">1</td>
+                                    <td class="producto" th:text="${t.nombre}">Producto</td>
+                                    <td class="existencias" th:text="${t.cantidad}">0</td>
+                                    <td>&#8353;[[${#numbers.formatDecimal(t.ingresos, 1, 'COMMA', 2, 'POINT')}]]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-muted small mt-2">[[#{reporte.nota}]]</p>
+                </th:block>
+            </main>
+        </div>
+    </body>
+</html>
