@@ -71,30 +71,6 @@ create table producto (
   foreign key fk_producto_categoria (id_categoria) references categoria(id_categoria))
   ENGINE = InnoDB;
 
--- Tabla del carrito de cada usuario
-create table carrito (
-  id_carrito INT NOT NULL AUTO_INCREMENT,
-  id_usuario INT,
-  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id_carrito),
-  unique (id_usuario),
-  foreign key fk_carrito_usuario (id_usuario) references usuario(id_usuario))
-  ENGINE = InnoDB;
-
--- Tabla con los productos de cada carrito
-create table detalle_carrito (
-  id_detalle_carrito INT NOT NULL AUTO_INCREMENT,
-  id_carrito INT,
-  id_producto INT,
-  cantidad INT NOT NULL CHECK (cantidad > 0),
-  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id_detalle_carrito),
-  foreign key fk_detcarrito_carrito (id_carrito) references carrito(id_carrito),
-  foreign key fk_detcarrito_producto (id_producto) references producto(id_producto))
-  ENGINE = InnoDB;
-
 -- Tabla de pedidos
 create table pedido (
   id_pedido INT NOT NULL AUTO_INCREMENT,
@@ -159,17 +135,6 @@ CREATE TABLE ruta (
     FOREIGN KEY (id_rol) REFERENCES rol(id_rol)
 ) ENGINE = InnoDB;
 
--- Tabla de constantes de la aplicación
-CREATE TABLE constante (
-    id_constante INT AUTO_INCREMENT NOT NULL,
-    atributo VARCHAR(25) NOT NULL,
-    valor VARCHAR(150) NOT NULL,
-    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    PRIMARY KEY (id_constante),
-    UNIQUE (atributo))
-    ENGINE = InnoDB;
-
 -- --- Sección de Inserción de Datos ---
 
 -- Inserción de usuarios (claves: admin123 y cliente123)
@@ -208,6 +173,7 @@ insert into usuario_rol (id_usuario, id_rol) values
 INSERT INTO ruta (ruta, id_rol) VALUES
 ('/admin/**', 1),
 ('/carrito/**', 2),
+('/facturar/**', 2),
 ('/pedido/**', 2),
 ('/usuario/perfil', 2),
 ('/usuario/modificar/**', 2),
@@ -218,14 +184,9 @@ INSERT INTO ruta (ruta,requiere_rol) VALUES
 ('/',false),
 ('/consultas/**',false),
 ('/registro',false),
+('/registro/**',false),
 ('/acceso_denegado',false),
 ('/error/**',false),
 ('/css/**',false),
 ('/js/**',false),
-('/webjars/**',false),
-('/registro/**', false);
-
--- Inserción de constantes de la aplicación
--- servidor.http: dirección del sitio, se usa en el enlace del correo de recuperar contraseña
-INSERT INTO constante (atributo,valor) VALUES
-('servidor.http','http://localhost:8080');
+('/webjars/**',false);

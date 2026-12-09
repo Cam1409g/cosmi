@@ -103,6 +103,17 @@ a:hover { color: var(--bordo-oscuro); }
 .acceso { padding-top: 44px; padding-bottom: 60px; }
 .acceso .campo { margin-bottom: 16px; }
 
+/* ---------- Franja "Recuperar contraseña" (fragmento recordarUsuario) ---------- */
+.cosmi-card.recuperar { margin-top: 24px; padding: 22px 28px; }
+.cosmi-card.recuperar:target { box-shadow: 0 0 0 2px var(--bordo); }
+.recuperar .recuperar-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 24px; }
+.recuperar .recuperar-texto { flex: 0 0 auto; max-width: 240px; }
+.recuperar .recuperar-texto h2 { font-size: 20px; margin: 0 0 2px; }
+.recuperar .recuperar-texto p { font-size: 12px; color: var(--muted); margin: 0; }
+.recuperar .campo.recuperar-campo { flex: 1 1 260px; margin-bottom: 0; }
+.recuperar .btn-cosmi-dark { width: auto; white-space: nowrap; }
+.link-olvido { display: inline-block; font-size: 12px; color: var(--bordo); margin-bottom: 14px; }
+
 /* ---------- Inicio (provisional) ---------- */
 .hero { padding: 56px 0 40px; }
 .hero .etiqueta { color: var(--salvia); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
@@ -196,4 +207,3 @@ a:hover { color: var(--bordo-oscuro); }
     .hero h1 { font-size: 38px; }
     .cosmi-nav { height: auto; padding: 14px 0; }
 }
-

@@ -36,43 +36,20 @@
     </div>
 </section>
 
-<!-- 2 Fragmento que se utiliza recordar un usuario -->
-<section th:fragment="recordarUsuario">
-    <div class="row py-2 justify-content-center">
-        <div class="col-md-3">
-            <section>
-                <div class="col-md-4 d-grid">
-                    <a th:href="@{/login}" class="btn btn-primary">
-                        <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
-                    </a>
-                </div>
-            </section>
+<!-- 2 Fragmento que se utiliza recordar un usuario (franja "Recuperar contraseña" de la pantalla de login) -->
+<section th:fragment="recordarUsuario" id="recuperar" class="cosmi-card recuperar">
+    <!-- Sin th:object: así no se repite el id "correo" del formulario de registro que está en la misma página -->
+    <form method="POST" th:action="@{/registro/recordarUsuario}" class="recuperar-form">
+        <div class="recuperar-texto">
+            <h2>[[#{registro.recordar.titulo}]]</h2>
+            <p>[[#{recuperar.ayuda}]]</p>
         </div>
-    </div>
-    <div class="row py-2 justify-content-center">
-        <div class="col-md-3">
-            <form method="POST"
-                  th:action="@{/registro/recordarUsuario}" th:object="${usuario}"
-                  class="was-validated">
-                <div class="card">
-                    <div class="card-header">
-                        <h4>[[#{registro.recordar.us}]]</h4>
-                    </div>
-                    <div class="card-body">
-                        <div class="mb-3">
-                            <label>[[#{usuario.correo}]]</label>
-                            <input type="email" class="form-control" name="correo" th:field="*{correo}" maxlength="75" required="true"/>
-                        </div>
-                    </div>
-                    <div class="card-footer text-end">
-                        <button type="submit" class="btn btn-success">
-                            <i class="fas fa-address-card"></i> [[#{registro.recordar.us}]]
-                        </button>
-                    </div>
-                </div>
-            </form>
+        <div class="campo recuperar-campo">
+            <label class="form-label" for="correoRecuperar">[[#{login.correo}]]</label>
+            <input type="email" class="form-control" id="correoRecuperar" name="correo" maxlength="75" required="true"/>
         </div>
-    </div>
+        <button type="submit" class="btn-cosmi-dark">[[#{recuperar.boton}]]</button>
+    </form>
 </section>
 
 <!-- 3 Fragmento que se utiliza para mostrar las salidas de las acciones-->
