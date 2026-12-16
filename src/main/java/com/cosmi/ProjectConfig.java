@@ -20,7 +20,7 @@ public class ProjectConfig implements WebMvcConfigurer {
     //Los siguiente métodos son para implementar
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addViewController("/acceso_denegado").setViewName("error/403");
+        registry.addViewController("/acceso_denegado").setViewName("acceso_denegado");
     }
 
     @Bean

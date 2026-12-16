@@ -20,7 +20,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/admin/productos")
+@RequestMapping("/producto")
 public class ProductoController {
 
     //se enlaza con la capa de servicio por medio de un ProductoService
@@ -28,8 +28,8 @@ public class ProductoController {
     private final CategoriaService categoriaService;
     private final MessageSource messageSource;
 
-    // http://localhost:8080/admin/productos
-    @GetMapping
+    // http://localhost:8080/producto/listado
+    @GetMapping("/listado")
     public String listado(Model model) {
         var productos = productoService.getProductos(false);
         model.addAttribute("productos", productos);
@@ -64,7 +64,7 @@ public class ProductoController {
         redirectAttributes.addFlashAttribute(titulo,
                 messageSource.getMessage(mensaje, null, Locale.getDefault()));
 
-        return "redirect:/admin/productos";
+        return "redirect:/producto/listado";
     }
 
     @PostMapping("/eliminar")
@@ -87,7 +87,7 @@ public class ProductoController {
         redirectAttributes.addFlashAttribute(titulo,
                 messageSource.getMessage(mensaje, null, Locale.getDefault()));
 
-        return "redirect:/admin/productos";
+        return "redirect:/producto/listado";
     }
 
     // HU15: activar o desactivar un producto
@@ -105,7 +105,7 @@ public class ProductoController {
         redirectAttributes.addFlashAttribute(titulo,
                 messageSource.getMessage(mensaje, null, Locale.getDefault()));
 
-        return "redirect:/admin/productos";
+        return "redirect:/producto/listado";
     }
     //HU15: la imagen solo puede ser JPG o PNG y pesar 2 MB o menos
     private boolean imagenValida(MultipartFile imagenFile) {

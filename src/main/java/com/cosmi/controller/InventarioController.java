@@ -16,14 +16,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/admin/inventario")
+@RequestMapping("/inventario")
 public class InventarioController {
 
     private final InventarioService inventarioService;
     private final MessageSource messageSource;
 
-    // http://localhost:8080/admin/inventario
-    @GetMapping
+    // http://localhost:8080/inventario/listado
+    @GetMapping("/listado")
     public String listado(Model model) {
         List<Producto> productos = inventarioService.getProductos();
         model.addAttribute("productos", productos);
@@ -54,6 +54,7 @@ public class InventarioController {
         }
         redirectAttributes.addFlashAttribute(titulo,
                 messageSource.getMessage(mensaje, null, Locale.getDefault()));
-        return "redirect:/admin/inventario";
+        return "redirect:/inventario/listado";
     }
 }
+

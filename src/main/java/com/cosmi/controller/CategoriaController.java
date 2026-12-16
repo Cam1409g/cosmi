@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/admin/categorias")
+@RequestMapping("/categoria")
 public class CategoriaController {
 
     private final CategoriaService categoriaService;
@@ -50,7 +50,7 @@ public class CategoriaController {
             }
         }
         redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));
-        return "redirect:/admin/categorias/listado";
+        return "redirect:/categoria/listado";
     }
 
     //HU16: activar o desactivar una categoría
@@ -69,6 +69,6 @@ public class CategoriaController {
             mensaje = "categoria.error06";
         }
         redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));
-        return "redirect:/admin/categorias/listado";
+        return "redirect:/categoria/listado";
     }
 }

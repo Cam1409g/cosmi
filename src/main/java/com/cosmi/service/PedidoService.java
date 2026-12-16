@@ -1,16 +1,13 @@
 package com.cosmi.service;
 
-import com.cosmi.domain.Carrito;
-import com.cosmi.domain.DetalleCarrito;
 import com.cosmi.domain.DetallePedido;
 import com.cosmi.domain.EstadoPedido;
 import com.cosmi.domain.Pedido;
 import com.cosmi.domain.Producto;
-import com.cosmi.repository.CarritoRepository;
 import com.cosmi.repository.PedidoRepository;
 import com.cosmi.repository.ProductoRepository;
-import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,79 +17,47 @@ import org.springframework.transaction.annotation.Transactional;
 public class PedidoService {
 
     private final PedidoRepository pedidoRepository;
-    private final CarritoRepository carritoRepository;
     private final ProductoRepository productoRepository;
-
-   //HU8: se realiza el pedido, si algo falla no se guarda nada
-    @Transactional
-    public Pedido realizarPedido(Integer idUsuario) {
-        Carrito carrito = carritoRepository.findByUsuarioIdUsuario(idUsuario).orElse(null);
-        if (carrito == null || carrito.getDetalles().isEmpty()) {
-            throw new IllegalArgumentException("Carrito vacio");
-        }
-
-        Pedido pedido = new Pedido();
-        pedido.setUsuario(carrito.getUsuario());
-        BigDecimal total = BigDecimal.ZERO;
-
-        for (DetalleCarrito d : carrito.getDetalles()) {
-            Producto producto = productoRepository.findById(d.getProducto().getIdProducto()).orElse(null);
-            if (producto == null) {
-                throw new IllegalArgumentException("Producto no existe");
-            }
-            if (!producto.isActivo() || d.getCantidad() > producto.getExistencias()) {
-                throw new IllegalStateException("Sin existencias: " + producto.getNombre());
-            }
-            producto.setExistencias(producto.getExistencias() - d.getCantidad());
-            productoRepository.save(producto);
-
-            DetallePedido detalle = new DetallePedido();
-            detalle.setPedido(pedido);
-            detalle.setProducto(producto);
-            detalle.setCantidad(d.getCantidad());
-            detalle.setPrecioUnitario(producto.getPrecio());
-            pedido.getDetalles().add(detalle);
-
-            total = total.add(producto.getPrecio().multiply(BigDecimal.valueOf(d.getCantidad())));
-        }
-
-        pedido.setTotal(total);
-        pedido = pedidoRepository.save(pedido);
-
-        // Vacia el carrito
-        carrito.getDetalles().clear();
-        carritoRepository.save(carrito);
-
-        return pedido;
-    }
-
-    @Transactional(readOnly = true)
-    public Pedido getPedido(Integer idPedido) {
-        return pedidoRepository.findById(idPedido).orElse(null);
-    }
 
     @Transactional(readOnly = true)
     public List<Pedido> listarTodos() {
         return pedidoRepository.findAllByOrderByFechaDesc();
     }
 
-    // HU18: avanza el pedido al siguiente estado del flujo
+    //HU18: pedidos filtrados por estado (si el estado es null, todos)
+    @Transactional(readOnly = true)
+    public List<Pedido> getPedidos(EstadoPedido estado) {
+        if (estado == null) {
+            return pedidoRepository.findAllByOrderByFechaDesc();
+        }
+        return pedidoRepository.findByEstadoOrderByFechaDesc(estado);
+    }
+
+    //HU18: un pedido por su id (para el detalle del admin)
+    @Transactional(readOnly = true)
+    public Optional<Pedido> getPedido(Integer idPedido) {
+        return pedidoRepository.findById(idPedido);
+    }
+
+    //HU10: historial de pedidos del cliente
+    @Transactional(readOnly = true)
+    public List<Pedido> getPedidosUsuario(Integer idUsuario) {
+        return pedidoRepository.findByUsuarioIdUsuarioOrderByFechaDesc(idUsuario);
+    }
+
+    // HU18: pone el pedido en el estado que eligió la admin.
+    // Un pedido cancelado ya no cambia, y para cancelar se usa cancelar(),
+    // porque además devuelve las existencias.
     @Transactional
-    public void avanzarEstado(Integer idPedido) {
+    public void cambiarEstado(Integer idPedido, EstadoPedido nuevoEstado) {
         Pedido pedido = pedidoRepository.findById(idPedido).orElse(null);
         if (pedido == null) {
             throw new IllegalArgumentException("Pedido no existe");
         }
-        EstadoPedido actual = pedido.getEstado();
-        if (actual == EstadoPedido.PENDIENTE) {
-            pedido.setEstado(EstadoPedido.EN_PREPARACION);
-        } else if (actual == EstadoPedido.EN_PREPARACION) {
-            pedido.setEstado(EstadoPedido.EN_CAMINO);
-        } else if (actual == EstadoPedido.EN_CAMINO) {
-            pedido.setEstado(EstadoPedido.ENTREGADO);
-        } else {
-            throw new IllegalStateException("El pedido ya esta en un estado final");
+        if (pedido.getEstado() == EstadoPedido.CANCELADO || nuevoEstado == EstadoPedido.CANCELADO) {
+            throw new IllegalStateException("Ese cambio de estado no se permite");
         }
+        pedido.setEstado(nuevoEstado);
         pedidoRepository.save(pedido);
     }
 

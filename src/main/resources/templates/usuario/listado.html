@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- HU19: administración de usuarios (Figma: Admin Usuarios) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <div class="admin-layout">
+            <aside th:replace="~{general/menuAdmin :: sidebar('usuarios')}"></aside>
+            <main class="admin-main">
+                <section th:replace="~{usuario/fragmentos :: listado}"></section>
+            </main>
+        </div>
+    </body>
+</html>

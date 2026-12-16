@@ -1,0 +1,118 @@
+<!-- 1 Fragmento con los pedidos del administrador: filtros, tabla y detalle del pedido elegido (HU18, Figma: Admin Pedidos) -->
+<section th:fragment="listado">
+    <div class="admin-encabezado"><h1>[[#{pedido.admin.titulo}]]</h1></div>
+    <section th:replace="~{general/fragmentos :: mensajes}"></section>
+
+    <!-- Filtro por estado -->
+    <nav class="pildoras">
+        <a th:href="@{/pedido/listado}" class="pildora" th:classappend="${estadoFiltro == null} ? 'activo'">[[#{pedido.todos}]]</a>
+        <a th:each="e : ${estados}" th:href="@{/pedido/listado(estado=${e})}" class="pildora"
+           th:classappend="${estadoFiltro == e} ? 'activo'" th:text="#{'pedido.estado.' + ${e}}">Pendiente</a>
+    </nav>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <div th:if="${pedidos.empty}" class="aviso aviso-warn">[[#{pedido.vacio}]]</div>
+            <div th:unless="${pedidos.empty}" class="tabla-wrap">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>[[#{pedido.pedido}]]</th>
+                            <th>[[#{pedido.fecha}]]</th>
+                            <th>[[#{pedido.cliente}]]</th>
+                            <th>[[#{carrito.total}]]</th>
+                            <th>[[#{pedido.estado}]]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${pedidos}" th:classappend="${seleccionado != null and seleccionado.idPedido == p.idPedido} ? 'fila-activa'">
+                            <td><a th:href="@{/pedido/listado(estado=${estadoFiltro}, id=${p.idPedido})}" class="link-pedido">#[[${p.idPedido}]]</a></td>
+                            <td>[[${#temporals.format(p.fecha, 'dd/MM/yyyy')}]]</td>
+                            <td>[[${p.usuario.nombre}]] [[${p.usuario.apellidos}]]</td>
+                            <td>[[${#numbers.formatCurrency(p.total)}]]</td>
+                            <td><strong th:text="#{'pedido.estado.' + ${p.estado}}">Pendiente</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Detalle del pedido elegido -->
+        <div class="col-lg-4" th:if="${seleccionado != null}">
+            <aside class="cosmi-card detalle-pedido" th:with="p=${seleccionado}">
+                <h2 class="titulo-card mb-1">[[#{misPedidos.pedido}]] #[[${p.idPedido}]]</h2>
+                <p class="nota">[[${p.usuario.nombre}]] [[${p.usuario.apellidos}]] · [[${#temporals.format(p.fecha, 'dd/MM/yyyy')}]]</p>
+                <div class="linea" th:each="d : ${p.detalles}">
+                    <span>[[${d.cantidad}]] × [[${d.producto.nombre}]]</span>
+                    <span>[[${#numbers.formatCurrency(d.precioUnitario * d.cantidad)}]]</span>
+                </div>
+                <div class="linea total"><span>[[#{carrito.total}]]</span><span>[[${#numbers.formatCurrency(p.total)}]]</span></div>
+
+                <!-- Cambiar el estado: la admin puede elegir cualquiera (también para corregir un error) -->
+                <form th:action="@{/pedido/estado}" method="post" class="mt-3"
+                      th:unless="${p.estado.name() == 'CANCELADO'}">
+                    <input type="hidden" name="idPedido" th:value="${p.idPedido}"/>
+                    <label class="form-label" for="estado">[[#{pedido.cambiarEstado}]]</label>
+                    <select id="estado" name="estado" class="form-select mb-3">
+                        <option th:each="e : ${estados}" th:if="${e.name() != 'CANCELADO'}"
+                                th:value="${e}" th:selected="${e == p.estado}"
+                                th:text="#{'pedido.estado.' + ${e}}">Pendiente</option>
+                    </select>
+                    <button type="submit" class="btn-cosmi w-100">[[#{pedido.actualizarEstado}]]</button>
+                </form>
+                <!-- Cancelar y devolver existencias -->
+                <form th:action="@{/pedido/cancelar}" method="post" class="mt-2"
+                      th:if="${p.estado.name() == 'PENDIENTE' or p.estado.name() == 'EN_PREPARACION'}"
+                      th:attr="onsubmit=|return confirm('#{pedido.cancelar.confirmar}');|">
+                    <input type="hidden" name="idPedido" th:value="${p.idPedido}"/>
+                    <button type="submit" class="btn-cosmi-peligro w-100">[[#{pedido.cancelarDevolver}]]</button>
+                </form>
+                <p class="nota mt-3 mb-0" th:if="${p.estado.name() == 'CANCELADO'}">[[#{pedido.estadoFinal}]]</p>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- 2 Fragmento con los pedidos del cliente: estado (HU9) e historial con detalle (HU10) -->
+<section th:fragment="misPedidos" class="container pagina">
+    <div th:if="${pedidoOk != null}" class="aviso aviso-ok">[[${pedidoOk}]]</div>
+    <section th:replace="~{general/fragmentos :: mensajes}"></section>
+    <h1 class="mb-3">[[#{plantilla.misPedidos}]]</h1>
+
+    <!-- Sin pedidos -->
+    <section th:if="${pedidos.empty}" class="cosmi-card text-center py-5">
+        <h2 class="h4">[[#{misPedidos.vacio}]]</h2>
+        <p class="text-muted mx-auto" style="max-width: 420px;">[[#{misPedidos.vacioTexto}]]</p>
+        <a th:href="@{/consultas/listado}" class="btn-cosmi">[[#{misPedidos.empezar}]]</a>
+    </section>
+
+    <section th:each="p : ${pedidos}" class="cosmi-card pedido-card">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+                <h2 class="pedido-titulo">[[#{misPedidos.pedido}]] #[[${p.idPedido}]]</h2>
+                <span class="nota">[[${#temporals.format(p.fecha, 'dd/MM/yyyy')}]] · [[${p.detalles.size()}]] [[#{misPedidos.productos}]] · [[${#numbers.formatCurrency(p.total)}]]</span>
+            </div>
+            <span class="estado-pill" th:classappend="${'pill-' + p.estado}"
+                  th:text="#{'pedido.estado.' + ${p.estado}}">Pendiente</span>
+        </div>
+
+        <!-- HU9: barra de estado (solo pedidos en curso) -->
+        <div class="pasos" th:if="${p.estado.name() != 'ENTREGADO' and p.estado.name() != 'CANCELADO'}">
+            <span class="paso paso-hecho">[[#{pedido.estado.PENDIENTE}]]</span>
+            <span class="paso" th:classappend="${p.estado.name() == 'EN_PREPARACION' or p.estado.name() == 'EN_CAMINO'} ? 'paso-hecho'">[[#{pedido.estado.EN_PREPARACION}]]</span>
+            <span class="paso" th:classappend="${p.estado.name() == 'EN_CAMINO'} ? 'paso-hecho'">[[#{pedido.estado.EN_CAMINO}]]</span>
+            <span class="paso">[[#{pedido.estado.ENTREGADO}]]</span>
+        </div>
+
+        <!-- HU10: detalle del pedido -->
+        <ul class="pedido-items">
+            <li th:each="d : ${p.detalles}">
+                [[${d.cantidad}]] × [[${d.producto.nombre}]] — [[${#numbers.formatCurrency(d.precioUnitario * d.cantidad)}]]
+                <a th:if="${p.estado.name() == 'ENTREGADO'}" class="link-resena"
+                   th:href="@{/consultas/detalle/{id}(id=${d.producto.idProducto})}">[[#{resena.escribir}]]</a>
+            </li>
+        </ul>
+    </section>
+</section>
+
+
