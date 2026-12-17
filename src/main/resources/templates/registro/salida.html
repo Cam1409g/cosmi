@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- HU2: recuperar contraseña -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header('acceso')}"></header>
+        
+        <section th:replace="~{registro/fragmentos :: salidaRegistro}"></section>
+        
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

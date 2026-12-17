@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- HU3 y HU5: catálogo con búsqueda y filtros (Figma: Catalogo y Sin resultados) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header('catalogo')}"></header>
+
+        <main class="container pagina">
+            <section th:replace="~{general/fragmentos :: mensajes}"></section>
+            <!-- Con resultados: filtros a la izquierda y tarjetas a la derecha -->
+            <div class="row g-4" th:unless="${productos.empty}">
+                <aside class="col-lg-3">
+                    <section th:replace="~{consultas/fragmentos :: filtros}"></section>
+                </aside>
+                <div class="col-lg-9">
+                    <section th:replace="~{consultas/fragmentos :: tituloCatalogo}"></section>
+                    <section th:replace="~{consultas/fragmentos :: tarjetas(0)}"></section>
+                </div>
+            </div>
+            <!-- Sin resultados: solo la búsqueda y la tarjeta vacía -->
+            <th:block th:if="${productos.empty}">
+                <section th:replace="~{consultas/fragmentos :: sinResultados}"></section>
+            </th:block>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
+

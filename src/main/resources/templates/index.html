@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- Página de inicio (Figma: Inicio y Sin tipo de piel) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header('inicio')}"></header>
+
+        <main>
+            <section th:replace="~{consultas/fragmentos :: banner}"></section>
+            <div class="container"><section th:replace="~{general/fragmentos :: mensajes}"></section></div>
+            <section th:replace="~{consultas/fragmentos :: sinTipoPiel}"></section>
+            <section th:replace="~{consultas/fragmentos :: categoriasInicio}"></section>
+            <section th:replace="~{consultas/fragmentos :: recomendados}"></section>
+            <section th:replace="~{consultas/fragmentos :: productosInicio}"></section>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

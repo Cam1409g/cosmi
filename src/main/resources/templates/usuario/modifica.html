@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- HU11: perfil del cliente (Figma: Perfil) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header('perfil')}"></header>
+        <section th:replace="~{usuario/fragmentos :: modifica}"></section>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
+
+

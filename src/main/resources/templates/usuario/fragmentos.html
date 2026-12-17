@@ -1,0 +1,128 @@
+<!-- 1 Fragmento del perfil del cliente: menú lateral + formulario (como en Figma) -->
+<section th:fragment="modifica" class="container pagina">
+    <div class="row g-4">
+        <div class="col-md-3">
+            <nav th:replace="~{usuario/fragmentos :: menuCliente('perfil')}"></nav>
+        </div>
+        <div class="col-md-9">
+            <form method="POST" th:action="@{/usuario/guardar}" th:object="${usuario}" class="cosmi-card">
+                <h1>[[#{usuario.perfil}]]</h1>
+                <input type="hidden" th:field="*{idUsuario}"/>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="nombre">[[#{usuario.nombre}]]</label>
+                        <input type="text" class="form-control" th:field="*{nombre}" maxlength="30" required/>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="apellidos">[[#{usuario.apellidos}]]</label>
+                        <input type="text" class="form-control" th:field="*{apellidos}" maxlength="50"/>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="correo">[[#{login.correo}]]</label>
+                        <input type="email" class="form-control" th:field="*{correo}" readonly/>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="telefono">[[#{usuario.telefono}]]</label>
+                        <input type="tel" class="form-control" th:field="*{telefono}" maxlength="25"/>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label class="form-label" for="tipoPiel">[[#{filtro.tipoPiel.titulo}]]</label>
+                        <select class="form-select" th:field="*{tipoPiel}">
+                            <option th:value="''" th:text="#{registro.tipoPiel.seleccionar}">Seleccionar…</option>
+                            <option th:value="'seca'" th:text="#{piel.seca}">Seca</option>
+                            <option th:value="'grasa'" th:text="#{piel.grasa}">Grasa</option>
+                            <option th:value="'mixta'" th:text="#{piel.mixta}">Mixta</option>
+                            <option th:value="'normal'" th:text="#{piel.normal}">Normal</option>
+                            <option th:value="'sensible'" th:text="#{piel.sensible}">Sensible</option>
+                        </select>
+                    </div>
+                </div>
+                <div th:if="${todoOk != null}" class="aviso aviso-ok">[[${todoOk}]]</div>
+                <div th:if="${error != null}" class="aviso aviso-error">[[${error}]]</div>
+                <button type="submit" class="btn-cosmi">[[#{perfil.guardar}]]</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- 2 Fragmento del menú lateral del cliente -->
+<nav th:fragment="menuCliente(seccion)" class="menu-cliente">
+    <a th:href="@{/usuario/perfil}"
+       th:classappend="${seccion == 'perfil'} ? 'activo'">
+        [[#{usuario.perfil}]]
+    </a>
+
+    <a th:href="@{/pedido/misPedidos}"
+       th:classappend="${seccion == 'pedidos'} ? 'activo'">
+        [[#{plantilla.misPedidos}]]
+    </a>
+
+    <!-- HU12: Mis favoritos -->
+    <a th:href="@{/favorito/misFavoritos}"
+       th:classappend="${seccion == 'favoritos'} ? 'activo'">
+        Mis favoritos
+    </a>
+
+    <form method="post" th:action="@{/logout}">
+        <button type="submit">[[#{sidebar.cerrarSesion}]]</button>
+    </form>
+</nav>
+
+<!-- 3 Fragmento con el listado de usuarios del administrador (HU19) -->
+<section th:fragment="listado">
+    <div class="admin-encabezado align-items-end">
+        <h1>[[#{adminUsuario.titulo}]]</h1>
+        <form th:action="@{/usuario/listado}" method="get">
+            <label for="buscar" class="form-label">[[#{adminUsuario.buscar}]]</label>
+            <input type="search" id="buscar" name="buscar" class="form-control buscador" th:value="${buscar}"/>
+        </form>
+    </div>
+    <section th:replace="~{general/fragmentos :: mensajes}"></section>
+
+    <div th:if="${usuarios.empty}" class="aviso aviso-warn">[[#{adminUsuario.vacio}]]</div>
+
+    <div th:unless="${usuarios.empty}" class="tabla-wrap">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>[[#{usuario.nombre}]]</th>
+                    <th>[[#{usuario.correo}]]</th>
+                    <th>[[#{adminUsuario.rol}]]</th>
+                    <th>[[#{adminUsuario.estado}]]</th>
+                    <th>[[#{adminUsuario.accion}]]</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td class="producto">[[${u.nombre}]] [[${u.apellidos}]]</td>
+                    <td>[[${u.correo}]]</td>
+                    <td>
+                        <!-- El rol se guarda al cambiar el select (sin botón, como en Figma) -->
+                        <form th:action="@{/usuario/rol}" method="post">
+                            <input type="hidden" name="idUsuario" th:value="${u.idUsuario}"/>
+                            <select name="rol" class="form-select form-select-sm select-rol" onchange="this.form.submit()"
+                                    th:disabled="${u.correo == correoActual}">
+                                <option value="CLIENTE" th:selected="${!idsAdmin.contains(u.idUsuario)}">[[#{adminUsuario.cliente}]]</option>
+                                <option value="ADMIN" th:selected="${idsAdmin.contains(u.idUsuario)}">[[#{adminUsuario.administrador}]]</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        <span class="estado-ok" th:if="${u.activo}">[[#{adminUsuario.activo}]]</span>
+                        <span class="estado-agotado" th:unless="${u.activo}">[[#{adminUsuario.inactivo}]]</span>
+                    </td>
+                    <td>
+                        <!-- El administrador no puede modificar su propia cuenta -->
+                        <span th:if="${u.correo == correoActual}" class="nota">[[#{adminUsuario.usted}]]</span>
+                        <form th:unless="${u.correo == correoActual}" th:action="@{/usuario/estado}" method="post">
+                            <input type="hidden" name="idUsuario" th:value="${u.idUsuario}"/>
+                            <button type="submit" class="btn-cosmi-outline btn-chico" th:if="${u.activo}">[[#{adminUsuario.desactivar}]]</button>
+                            <button type="submit" class="btn-cosmi-outline btn-chico" th:unless="${u.activo}">[[#{adminUsuario.activar}]]</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

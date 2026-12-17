@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- HU6, HU7 y HU8: carrito de compras (Figma: Carrito, Sin stock y Carrito vacío) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header('carrito')}"></header>
+
+        <main class="container pagina">
+            <section th:replace="~{carrito/fragmentos :: listadoCarrito}"></section>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

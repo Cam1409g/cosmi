@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- HU4 y HU13: detalle del producto con sus reseñas (Figma: Detalle, Agotado y Reseña) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header('catalogo')}"></header>
+
+        <main class="container pagina">
+            <section th:replace="~{general/fragmentos :: mensajes}"></section>
+            <section th:replace="~{consultas/fragmentos :: detalle}"></section>
+            <section th:replace="~{consultas/fragmentos :: resenas}"></section>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

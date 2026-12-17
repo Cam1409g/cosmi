@@ -1,0 +1,46 @@
+<!-- Fragmento #1 que irá en el head de todas las páginas, así se incluye todo lo necesario de configuración-->
+<head th:fragment="head">
+    <title>[[#{aplicacion.titulo}]]</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+    <link th:href="@{/css/cosmi.css}" rel="stylesheet"/>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script th:src="@{/js/rutinas.js}"></script>
+</head>
+
+
+<!-- Fragmento #2 define el encabezado de las páginas (como en Figma) -->
+<header th:fragment="header(seccion)" class="cosmi-nav">
+    <div class="container nav-inner">
+        <a class="brand" th:href="@{/}">Cosmi</a>
+        <nav class="nav-links">
+            <a th:href="@{/consultas/listado}" th:classappend="${seccion == 'catalogo'} ? 'activo'">[[#{plantilla.catalogo}]]</a>
+            <th:block sec:authorize="isAuthenticated()">
+                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/inventario/listado}">[[#{plantilla.admin}]]</a>
+                <a th:href="@{/favorito/misFavoritos}"
+                   th:classappend="${seccion == 'favoritos'} ? 'activo'">
+                    Mis favoritos
+                </a>                
+                <a th:href="@{/pedido/misPedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">[[#{plantilla.misPedidos}]]</a>
+                <a th:href="@{/usuario/perfil}" th:classappend="${seccion == 'perfil'} ? 'activo'">[[#{plantilla.saludo}]] [[${session.nombreUsuario}]]</a>
+            </th:block>
+            <a sec:authorize="!isAuthenticated()" th:href="@{/login}"
+               th:classappend="${seccion == 'acceso'} ? 'activo'">[[#{plantilla.iniciarSesion}]]</a>
+            <a th:href="@{/carrito/listado}" class="btn-carrito">
+                [[#{plantilla.carrito}]] ([[${session.carrito != null ? session.carrito.size() : 0}]])
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- Fragmento #3 pie de página: el prototipo de Figma no tiene pie, así que queda vacío -->
+<footer th:fragment="footer"></footer>
+
+<!-- Fragmento #4 mensajes de éxito o error dentro de la página (avisos como en Figma, en lugar del toast) -->
+<section th:fragment="mensajes">
+    <div th:if="${error != null}" class="aviso aviso-error" role="alert">[[${error}]]</div>
+    <div th:if="${todoOk != null}" class="aviso aviso-ok" role="status">[[${todoOk}]]</div>
+</section>

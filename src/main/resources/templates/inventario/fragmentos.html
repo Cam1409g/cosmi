@@ -1,0 +1,67 @@
+<!-- 1 Fragmento con el título y las tarjetas de resumen: productos activos, stock bajo y agotados -->
+<section th:fragment="resumen">
+    <div class="admin-encabezado"><h1>[[#{inventario.titulo}]]</h1></div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat">
+                <span class="titulo">[[#{inventario.activos}]]</span>
+                <strong>[[${totalActivos}]]</strong>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat stat-warn">
+                <span class="titulo">[[#{inventario.bajas(${existenciasBajas})}]]</span>
+                <strong>[[${totalBajas}]]</strong>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat stat-error">
+                <span class="titulo">[[#{inventario.agotados}]]</span>
+                <strong>[[${totalAgotados}]]</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2 Fragmento con el inventario: alerta de stock bajo y ajuste en la misma fila (HU17, Figma: Admin Inventario) -->
+<section th:fragment="listado">
+    <div class="tabla-wrap">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>[[#{inventario.producto}]]</th>
+                    <th>[[#{inventario.categoria}]]</th>
+                    <th class="centro">[[#{inventario.existencias}]]</th>
+                    <th>[[#{inventario.alerta}]]</th>
+                    <th class="text-end">[[#{inventario.ajustar}]]</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${productos}"
+                    th:classappend="${p.existencias == 0} ? 'fila-agotado' : (${p.existencias <= existenciasBajas} ? 'fila-bajo' : '')">
+                    <td class="producto">[[${p.nombre}]]</td>
+                    <td>[[${p.categoria != null ? p.categoria.nombre : '-'}]]</td>
+                    <td class="centro"><strong>[[${p.existencias}]]</strong></td>
+                    <td>
+                        <span class="estado-agotado" th:if="${p.existencias == 0}">[[#{inventario.estado.agotado}]]</span>
+                        <span class="estado-bajo" th:if="${p.existencias > 0 and p.existencias <= existenciasBajas}">[[#{inventario.estado.bajo}]]</span>
+                        <span class="estado-ok" th:if="${p.existencias > existenciasBajas}">[[#{inventario.estado.ok}]]</span>
+                    </td>
+                    <td>
+                        <!-- Ajuste directo en la fila: "Nuevo" + número + Guardar -->
+                        <form th:action="@{/inventario/guardar}" method="post" class="ajuste">
+                            <input type="hidden" name="idProducto" th:value="${p.idProducto}"/>
+                            <label th:for="'existencias' + ${p.idProducto}"><span>[[#{inventario.nuevo}]]</span></label>
+                            <input type="number" th:id="'existencias' + ${p.idProducto}" name="existencias"
+                                   class="form-control" min="0" step="1" th:value="${p.existencias}" required/>
+                            <button type="submit" class="btn-cosmi-dark btn-chico">[[#{accion.guardar}]]</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${productos.empty}">
+                    <td colspan="5" class="centro">[[#{lista.vacia}]]</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

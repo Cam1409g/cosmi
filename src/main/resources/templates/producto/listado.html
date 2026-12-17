@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- HU15: administración de productos (Figma: Admin Productos y Producto con errores) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <div class="admin-layout">
+            <aside th:replace="~{general/menuAdmin :: sidebar('productos')}"></aside>
+            <main class="admin-main">
+                <section th:replace="~{producto/fragmentos :: botonNuevo}"></section>
+                <section th:replace="~{general/fragmentos :: mensajes}"></section>
+                <section th:replace="~{producto/fragmentos :: listado}"></section>
+                <section th:replace="~{producto/fragmentos :: formulario}"></section>
+            </main>
+        </div>
+    </body>
+</html>

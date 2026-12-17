@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- HU18: pedidos del administrador (Figma: Admin Pedidos) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <div class="admin-layout">
+            <aside th:replace="~{general/menuAdmin :: sidebar('pedidos')}"></aside>
+            <main class="admin-main">
+                <section th:replace="~{pedido/fragmentos :: listado}"></section>
+            </main>
+        </div>
+    </body>
+</html>
+
