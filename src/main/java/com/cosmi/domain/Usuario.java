@@ -1,6 +1,7 @@
 package com.cosmi.domain;
 
 import jakarta.persistence.*;
+import java.io.Serializable;
 import jakarta.validation.constraints.*;
 import java.util.HashSet;
 import java.util.Set;
@@ -10,10 +11,15 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-public class Usuario {
+@Table(name = "usuario")
+public class Usuario implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_usuario")
     private Integer idUsuario;
 
     @NotBlank(message = "El nombre es obligatorio")
@@ -26,7 +32,6 @@ public class Usuario {
     @Column(unique = true)
     private String correo;
 
-    @NotBlank(message = "La contraseña es obligatoria")
     @Size(min = 6, message = "La contraseña debe tener al menos 6 caracteres")
     private String contrasena;
 
@@ -35,7 +40,6 @@ public class Usuario {
     private String tipoPiel;
 
     
-    // Relación Many-to-Many con la entidad Rol
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "usuario_rol",

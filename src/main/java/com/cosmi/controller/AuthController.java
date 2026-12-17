@@ -23,14 +23,14 @@ public class AuthController {
     @GetMapping("/login")
     public String login(Model model) {
         model.addAttribute("usuario", new Usuario());
-        return "acceso";
+        return "login";
     }
 
     // http://localhost:8080/registro
     @GetMapping("/registro")
     public String registroForm(Model model) {
         model.addAttribute("usuario", new Usuario());
-        return "acceso";
+        return "login";
     }
 
     @PostMapping("/registro")
@@ -42,7 +42,7 @@ public class AuthController {
                     messageSource.getMessage("registro.error.correoDuplicado", null, Locale.getDefault()));
         }
         if (result.hasErrors()) {
-            return "acceso";
+            return "login";
         }
         usuarioService.registrar(usuario);
         redirectAttributes.addFlashAttribute("todoOk",

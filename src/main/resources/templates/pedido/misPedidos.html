@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- HU9 y HU10: estado e historial de pedidos del cliente -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header('pedidos')}"></header>
+        <section th:replace="~{pedido/fragmentos :: misPedidos}"></section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

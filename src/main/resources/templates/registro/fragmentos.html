@@ -1,0 +1,107 @@
+<!-- 1 Fragmento para escribir la contraseña nueva (enlace del correo de recuperación, HU2) -->
+<section th:fragment="activarUsuario" class="container acceso">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <form method="POST" th:action="@{/registro/activar}" th:object="${usuario}" class="cosmi-card">
+                <h1>[[#{registro.activar}]]</h1>
+                <input type="hidden" name="clave" th:value="${clave}"/>
+                <div class="campo">
+                    <label class="form-label" for="correo">[[#{login.correo}]]</label>
+                    <input type="email" class="form-control" th:field="*{correo}" readonly/>
+                </div>
+                <div class="campo">
+                    <label class="form-label" for="contrasenaNueva">[[#{registro.contrasenaNueva}]]</label>
+                    <input type="password" class="form-control" id="contrasenaNueva" name="contrasena" minlength="6" maxlength="72" required/>
+                </div>
+                <button type="submit" class="btn-cosmi w-100">[[#{usuario.activacion}]]</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- 2 Fragmento con la franja "Recuperar contraseña" de la pantalla de login (Figma: Login) -->
+<section th:fragment="recordarUsuario" id="recuperar" class="cosmi-card recuperar">
+    <!-- Sin th:object: así no se repite el id "correo" del formulario de registro que está en la misma página -->
+    <form method="POST" th:action="@{/registro/recordarUsuario}" class="recuperar-form">
+        <div class="recuperar-texto">
+            <h2>[[#{registro.recordar.titulo}]]</h2>
+            <p>[[#{recuperar.ayuda}]]</p>
+        </div>
+        <div class="campo">
+            <label class="form-label" for="correoRecuperar">[[#{login.correo}]]</label>
+            <input type="email" class="form-control" id="correoRecuperar" name="correo" maxlength="75" required/>
+        </div>
+        <button type="submit" class="btn-cosmi-dark">[[#{recuperar.boton}]]</button>
+    </form>
+</section>
+
+<!-- 3 Fragmento con el resultado de recuperar la contraseña (Figma: Registro, tarjeta "Recuperar contraseña") -->
+<section th:fragment="salidaRegistro" class="container acceso">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="cosmi-card">
+                <h2>[[${titulo}]]</h2>
+                <div class="aviso" th:classappend="${ok} ? 'aviso-ok' : 'aviso-error'">[[${mensaje}]]</div>
+                <a th:href="@{/login}" class="btn-cosmi">[[#{registro.irLogin}]]</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4 Fragmento con el formulario de crear cuenta (HU1, Figma: Login y Registro) -->
+<section th:fragment="nuevoUsuario" class="cosmi-card">
+    <h1 th:text="#{registro.titulo}">Crear cuenta</h1>
+
+    <div th:if="${#fields.hasErrors('${usuario.*}')}" class="aviso aviso-error"
+         th:text="#{registro.error.campos}">Por favor completa todos los campos obligatorios.</div>
+
+    <form th:action="@{/registro}" th:object="${usuario}" method="post" novalidate>
+        <div class="row">
+            <div class="col-md-6 campo">
+                <label class="form-label" for="nombre" th:text="#{registro.nombre}">Nombre</label>
+                <input type="text" class="form-control" th:field="*{nombre}"
+                       th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+            </div>
+            <div class="col-md-6 campo">
+                <label class="form-label" for="apellidos" th:text="#{registro.apellidos}">Apellidos</label>
+                <input type="text" class="form-control" th:field="*{apellidos}">
+            </div>
+        </div>
+
+        <div class="campo">
+            <label class="form-label" for="correo" th:text="#{login.correo}">Correo electrónico</label>
+            <input type="email" class="form-control" th:field="*{correo}"
+                   th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+        </div>
+
+        <div class="campo">
+            <label class="form-label" for="contrasena" th:text="#{registro.contrasena}">Contraseña</label>
+            <input type="password" class="form-control" th:field="*{contrasena}"
+                   th:classappend="${#fields.hasErrors('contrasena')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></div>
+        </div>
+
+        <div class="campo">
+            <label class="form-label" for="tipoPiel" th:text="#{registro.tipoPiel}">Tipo de piel (opcional)</label>
+            <select class="form-select" th:field="*{tipoPiel}">
+                <option th:value="''" th:text="#{registro.tipoPiel.seleccionar}">Seleccionar…</option>
+                <option th:value="'seca'" th:text="#{piel.seca}">Seca</option>
+                <option th:value="'grasa'" th:text="#{piel.grasa}">Grasa</option>
+                <option th:value="'mixta'" th:text="#{piel.mixta}">Mixta</option>
+                <option th:value="'normal'" th:text="#{piel.normal}">Normal</option>
+                <option th:value="'sensible'" th:text="#{piel.sensible}">Sensible</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-cosmi-outline w-100" th:text="#{registro.boton}">Registrarme</button>
+    </form>
+</section>
+
+<!-- 5 Fragmento que se muestra después de crear la cuenta (Figma: Registro, tarjeta "Registro exitoso") -->
+<section th:fragment="registroExitoso" class="cosmi-card">
+    <h2>[[#{registro.exitoso}]]</h2>
+    <div class="aviso aviso-ok">[[${todoOk}]]</div>
+    <a href="#correoLogin" class="btn-cosmi">[[#{registro.irLogin}]]</a>
+</section>

@@ -1,0 +1,58 @@
+<!-- 1 Fragmento con el listado del carrito y el resumen (HU6, HU7 y HU8) -->
+<section th:fragment="listadoCarrito">
+    <!-- Carrito vacío (Figma: Carrito vacío) -->
+    <th:block th:if="${carritoItems.empty}">
+        <h1 class="mb-3">[[#{carrito.titulo}]]</h1>
+        <section th:replace="~{general/fragmentos :: mensajes}"></section>
+        <div class="cosmi-card vacio">
+            <h2>[[#{carrito.vacio.titulo}]]</h2>
+            <p>[[#{carrito.vacio.texto}]]</p>
+            <a th:href="@{/consultas/listado}" class="btn-cosmi">[[#{carrito.irCatalogo}]]</a>
+        </div>
+    </th:block>
+
+    <!-- Carrito con productos (Figma: Carrito) -->
+    <div class="row g-4" th:unless="${carritoItems.empty}">
+        <div class="col-lg-8">
+            <h1 class="mb-3">[[#{carrito.titulo}]]</h1>
+            <section th:replace="~{general/fragmentos :: mensajes}"></section>
+
+            <div class="carrito-item" th:each="item : ${carritoItems}">
+                <img th:if="${item.producto.imagen != null}" th:src="${item.producto.imagen}" th:alt="${item.producto.nombre}" class="foto"/>
+                <span th:unless="${item.producto.imagen != null}" class="foto"></span>
+                <div class="info">
+                    <strong>[[${item.producto.nombre}]]</strong>
+                    <span>[[${#numbers.formatCurrency(item.precioHistorico)}]] [[#{carrito.porUnidad}]]</span>
+                </div>
+                <!-- Botones − y + : cada uno manda la cantidad nueva -->
+                <div class="cantidad-control">
+                    <form th:action="@{/carrito/actualizar}" method="post">
+                        <input type="hidden" name="idProducto" th:value="${item.producto.idProducto}"/>
+                        <button type="submit" name="cantidad" th:value="${item.cantidad - 1}" aria-label="Menos">−</button>
+                    </form>
+                    <span>[[${item.cantidad}]]</span>
+                    <form th:action="@{/carrito/actualizar}" method="post">
+                        <input type="hidden" name="idProducto" th:value="${item.producto.idProducto}"/>
+                        <button type="submit" name="cantidad" th:value="${item.cantidad + 1}" aria-label="Más">+</button>
+                    </form>
+                </div>
+                <div class="subtotal">[[${#numbers.formatCurrency(item.subTotal)}]]</div>
+                <form th:action="@{/carrito/eliminar/}+${item.producto.idProducto}" method="post">
+                    <button type="submit" class="btn-quitar">[[#{carrito.quitar}]]</button>
+                </form>
+            </div>
+            <a th:href="@{/consultas/listado}" class="small">[[#{carrito.seguirComprando}]]</a>
+        </div>
+
+        <div class="col-lg-4">
+            <aside class="cosmi-card resumen">
+                <h2 class="titulo-card">[[#{carrito.resumen}]]</h2>
+                <div class="fila"><span>[[#{carrito.subtotal}]]</span><span>[[${#numbers.formatCurrency(totalCarrito)}]]</span></div>
+                <div class="fila total"><span>[[#{carrito.total}]]</span><span>[[${#numbers.formatCurrency(totalCarrito)}]]</span></div>
+                <a th:href="@{/facturar/carrito}" class="btn-cosmi d-block w-100">[[#{pedido.confirmar}]]</a>
+                <p class="nota mt-3 mb-0">[[#{carrito.notaConfirmar}]]</p>
+            </aside>
+        </div>
+    </div>
+</section>
+

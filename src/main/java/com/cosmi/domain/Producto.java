@@ -1,6 +1,7 @@
 package com.cosmi.domain;
 
 import jakarta.persistence.*;
+import java.io.Serializable;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -13,16 +14,26 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-public class Producto {
+@Table(name = "producto")
+public class Producto implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_producto")
     private Integer idProducto;
 
     @NotBlank
     private String nombre;
 
+    @NotBlank
+    private String marca;
+
     private String descripcion;
+
+    private String ingredientes;
 
     @NotNull
     @DecimalMin("0.01")

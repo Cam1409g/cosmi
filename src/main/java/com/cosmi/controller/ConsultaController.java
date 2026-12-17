@@ -2,9 +2,14 @@ package com.cosmi.controller;
 
 import com.cosmi.service.CategoriaService;
 import com.cosmi.service.ProductoService;
+import com.cosmi.service.ResenaService;
+import com.cosmi.service.UsuarioService;
+import java.util.ArrayList;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +25,8 @@ public class ConsultaController {
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
     private final MessageSource messageSource;
+    private final ResenaService resenaService;
+    private final UsuarioService usuarioService;
 
     //HU3: página del catálogo con todos los productos activos
     @GetMapping("/listado")
@@ -69,7 +76,7 @@ public class ConsultaController {
 
         if (inferior > superior) {
             model.addAttribute("errorConsulta", messageSource.getMessage("consulta.error", null, Locale.getDefault()));
-            model.addAttribute("productos", java.util.Collections.EMPTY_LIST);
+            model.addAttribute("productos", new ArrayList<>());
         } else {
             var productos = productoService.consultaFiltros(idCategoria, piel, inferior, superior);
             model.addAttribute("productos", productos);
@@ -84,7 +91,7 @@ public class ConsultaController {
         return "consultas/listado";
     }
 
-    //HU4: información detallada de un producto
+    //HU4 y HU13: información detallada de un producto con sus reseñas
     @GetMapping("/detalle/{idProducto}")
     public String detalle(@PathVariable("idProducto") Integer idProducto, Model model) {
         var productoOptional = productoService.getProducto(idProducto);
@@ -92,6 +99,25 @@ public class ConsultaController {
             return "redirect:/consultas/listado";
         }
         model.addAttribute("producto", productoOptional.get());
+
+        var resenas = resenaService.getResenas(idProducto);
+        double promedio = resenaService.getPromedio(resenas);
+        model.addAttribute("resenas", resenas);
+        model.addAttribute("promedio", String.format("%.1f", promedio));
+        model.addAttribute("estrellas", (int) (promedio + 0.5));
+
+        //Obtención del usuario autenticado (si no inició sesión, no se encuentra)
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        var usuarioOpt = usuarioService.getUsuarioPorCorreo(auth.getName());
+        boolean compro = false;
+        boolean yaReseno = false;
+        if (usuarioOpt.isPresent()) {
+            Integer idUsuario = usuarioOpt.get().getIdUsuario();
+            compro = resenaService.compro(idUsuario, idProducto);
+            yaReseno = resenaService.yaReseno(idUsuario, idProducto);
+        }
+        model.addAttribute("compro", compro);
+        model.addAttribute("yaReseno", yaReseno);
         return "consultas/detalle";
     }
 }
