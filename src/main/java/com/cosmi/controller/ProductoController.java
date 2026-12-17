@@ -139,4 +139,3 @@ public class ProductoController {
         return "image/jpeg".equals(tipo) || "image/png".equals(tipo);
     }
 }
-
