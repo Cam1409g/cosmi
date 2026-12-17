@@ -3,9 +3,9 @@ package com.cosmi.controller;
 import com.cosmi.domain.Usuario;
 import com.cosmi.service.UsuarioService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -39,14 +39,14 @@ public class AuthController {
             RedirectAttributes redirectAttributes) {
         if (!result.hasFieldErrors("correo") && usuarioService.correoExiste(usuario.getCorreo())) {
             result.rejectValue("correo", "duplicado",
-                    messageSource.getMessage("registro.error.correoDuplicado", null, Locale.getDefault()));
+                    messageSource.getMessage("registro.error.correoDuplicado", null, LocaleContextHolder.getLocale()));
         }
         if (result.hasErrors()) {
             return "login";
         }
         usuarioService.registrar(usuario);
         redirectAttributes.addFlashAttribute("todoOk",
-                messageSource.getMessage("registro.exito", null, Locale.getDefault()));
+                messageSource.getMessage("registro.exito", null, LocaleContextHolder.getLocale()));
         return "redirect:/login";
     }
 }

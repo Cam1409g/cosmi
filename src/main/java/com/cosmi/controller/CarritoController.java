@@ -7,9 +7,9 @@ import com.cosmi.service.CarritoService;
 import com.cosmi.service.UsuarioService;
 import jakarta.servlet.http.HttpSession;
 import java.util.List;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -59,7 +59,7 @@ public class CarritoController {
             mensaje = "carrito.error.stock";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
         return "redirect:/carrito/listado";
     }
 
@@ -73,7 +73,7 @@ public class CarritoController {
         carritoService.guardarCarrito(session, carrito);
 
         redirectAttributes.addFlashAttribute("todoOk",
-                messageSource.getMessage("carrito.eliminado", null, Locale.getDefault()));
+                messageSource.getMessage("carrito.eliminado", null, LocaleContextHolder.getLocale()));
         return "redirect:/carrito/listado";
     }
 
@@ -94,7 +94,7 @@ public class CarritoController {
             mensaje = "carrito.error.stock";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
         return "redirect:/carrito/listado";
     }
 
@@ -116,7 +116,7 @@ public class CarritoController {
             carritoService.limpiarCarrito(session);
 
             //Redirige a Mis pedidos con el mensaje de gracias (HU10)
-            String gracias = String.format(messageSource.getMessage("pedido.gracias", null, Locale.getDefault()), pedido.getIdPedido());
+            String gracias = String.format(messageSource.getMessage("pedido.gracias", null, LocaleContextHolder.getLocale()), pedido.getIdPedido());
             redirectAttributes.addFlashAttribute("pedidoOk", gracias);
             return "redirect:/pedido/misPedidos";
 
@@ -128,7 +128,7 @@ public class CarritoController {
             mensaje = "pedido.error.general";
         }
         redirectAttributes.addFlashAttribute("error",
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
         return "redirect:/carrito/listado";
     }
 }

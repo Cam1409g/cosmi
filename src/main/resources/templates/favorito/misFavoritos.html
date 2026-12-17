@@ -1,17 +1,11 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-
     <head th:replace="~{general/fragmentos :: head}"></head>
-
     <body>
         <header th:replace="~{general/fragmentos :: header('favoritos')}"></header>
-
-        <main class="container py-4">
-            <section th:replace="~{favorito/fragmentos :: listadoFavoritos}"></section>
-        </main>
-
+        <section th:replace="~{favorito/fragmentos :: misFavoritos}"></section>
         <footer th:replace="~{general/fragmentos :: footer}"></footer>
     </body>
 </html>
+

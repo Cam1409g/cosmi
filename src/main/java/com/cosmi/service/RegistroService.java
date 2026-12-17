@@ -2,11 +2,12 @@ package com.cosmi.service;
 
 import com.cosmi.domain.Usuario;
 import jakarta.mail.MessagingException;
-import java.util.Locale;
+
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 
@@ -25,8 +26,8 @@ public class RegistroService {
             model.addAttribute("usuario", usuario.get());
             model.addAttribute("clave", clave);
         } else { //hay que devolver error
-            model.addAttribute("titulo", messageSource.getMessage("registro.activar", null, Locale.getDefault()));
-            model.addAttribute("mensaje", messageSource.getMessage("registro.activar.error", null, Locale.getDefault()));
+            model.addAttribute("titulo", messageSource.getMessage("registro.activar", null, LocaleContextHolder.getLocale()));
+            model.addAttribute("mensaje", messageSource.getMessage("registro.activar.error", null, LocaleContextHolder.getLocale()));
             model.addAttribute("ok", false);
         }
         return model;
@@ -54,13 +55,13 @@ public class RegistroService {
             usuario.setActivo(false);
             usuarioService.save(usuario, false);
             enviaCorreoRecordar(usuario, clave);
-            mensaje = String.format(messageSource.getMessage("registro.mensaje.recordar.ok", null, Locale.getDefault()), usuario.getCorreo());
+            mensaje = String.format(messageSource.getMessage("registro.mensaje.recordar.ok", null, LocaleContextHolder.getLocale()), usuario.getCorreo());
             model.addAttribute("ok", true); //aviso verde
         } else {
-            mensaje = String.format(messageSource.getMessage("registro.mensaje.correo.noexiste", null, Locale.getDefault()), usuario.getCorreo());
+            mensaje = String.format(messageSource.getMessage("registro.mensaje.correo.noexiste", null, LocaleContextHolder.getLocale()), usuario.getCorreo());
             model.addAttribute("ok", false); //aviso rojo
         }
-        model.addAttribute("titulo", messageSource.getMessage("registro.activar", null, Locale.getDefault()));
+        model.addAttribute("titulo", messageSource.getMessage("registro.activar", null, LocaleContextHolder.getLocale()));
         model.addAttribute("mensaje", mensaje);
         return model;
     }
@@ -79,9 +80,9 @@ public class RegistroService {
     private String servidor;
 
     private void enviaCorreoRecordar(Usuario usuario, String clave) throws MessagingException {
-        String mensaje = messageSource.getMessage("registro.correo.recordar", null, Locale.getDefault());
+        String mensaje = messageSource.getMessage("registro.correo.recordar", null, LocaleContextHolder.getLocale());
         mensaje = String.format(mensaje, usuario.getNombre(), usuario.getApellidos(), servidor, usuario.getCorreo(), clave);
-        String asunto = messageSource.getMessage("registro.mensaje.recordar", null, Locale.getDefault());
+        String asunto = messageSource.getMessage("registro.mensaje.recordar", null, LocaleContextHolder.getLocale());
         correoService.enviarCorreoHtml(usuario.getCorreo(), asunto, mensaje);
     }
 }
