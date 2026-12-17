@@ -20,10 +20,7 @@
             <a th:href="@{/consultas/listado}" th:classappend="${seccion == 'catalogo'} ? 'activo'">[[#{plantilla.catalogo}]]</a>
             <th:block sec:authorize="isAuthenticated()">
                 <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/inventario/listado}">[[#{plantilla.admin}]]</a>
-                <a th:href="@{/favorito/misFavoritos}"
-                   th:classappend="${seccion == 'favoritos'} ? 'activo'">
-                    Mis favoritos
-                </a>                
+                <!-- Favoritos: se agrega cuando Geovanna termine la HU12 -->
                 <a th:href="@{/pedido/misPedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">[[#{plantilla.misPedidos}]]</a>
                 <a th:href="@{/usuario/perfil}" th:classappend="${seccion == 'perfil'} ? 'activo'">[[#{plantilla.saludo}]] [[${session.nombreUsuario}]]</a>
             </th:block>

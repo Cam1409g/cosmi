@@ -1,6 +1,5 @@
 <!-- Fragmento #1 con la búsqueda y los filtros del catálogo (columna izquierda, como en Figma) -->
 <section th:fragment="filtros" class="filtros">
-    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <form th:action="@{/consultas/buscar}" method="get" class="grupo">
         <label for="nombre" class="form-label">[[#{filtro.nombre}]]</label>
         <input type="text" id="nombre" name="nombre" th:value="${nombre}" class="form-control"
@@ -69,19 +68,15 @@
     </form>
 </section>
 
-
 <!-- Fragmento #2 para mostrar los productos en tarjetas (limite 0 = todos) -->
 <section th:fragment="tarjetas(limite)">
     <div th:if="${errorConsulta != null}" class="aviso aviso-warn">[[${errorConsulta}]]</div>
-
     <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
         <div class="col" th:each="p, stat : ${productos}" th:if="${limite == 0 or stat.index < limite}">
-
             <a th:href="@{/consultas/detalle/{id}(id=${p.idProducto})}" class="producto-card">
                 <div class="producto-foto">
                     <img th:if="${p.imagen != null}" th:src="${p.imagen}" th:alt="${p.nombre}"/>
                 </div>
-
                 <div class="producto-info">
                     <span class="producto-etiqueta">[[${p.marca}]]</span>
                     <span class="producto-nombre">[[${p.nombre}]]</span>
@@ -89,32 +84,9 @@
                     <span th:if="${p.existencias == 0}" class="producto-agotado">[[#{producto.agotado}]]</span>
                 </div>
             </a>
-
-            <!-- HU12: Botón de favoritos -->
-            <form sec:authorize="isAuthenticated()"
-                  th:action="@{/favorito/agregar}" method="post">
-
-                <input type="hidden" name="idProducto"
-                       th:value="${p.idProducto}"/>
-
-                <input type="hidden" name="retorno" value="/consultas/listado"/>
-
-                <button type="submit" class="btn-quitar w-100 mt-2"
-                        th:text="${favoritos != null and favoritos.contains(p.idProducto)}
-                        ? '♥ Quitar de favoritos' : '♡ Agregar a favoritos'">
-                </button>
-            </form>
-
-            <a sec:authorize="!isAuthenticated()"
-               th:href="@{/login}"
-               class="btn-quitar d-block w-100 mt-2">
-                ♡ Agregar a favoritos
-            </a>
-
         </div>
     </div>
 </section>
-
 
 <!-- Fragmento #3 con las categorías en tarjetas para la página de inicio -->
 <section th:fragment="categoriasInicio" class="container pb-4">
@@ -157,28 +129,6 @@
                 <span th:if="${producto.existencias > 0 and producto.existencias <= 5}" class="chip chip-quedan">[[#{detalle.quedan}]] [[${producto.existencias}]]</span>
                 <span th:if="${producto.existencias == 0}" class="chip chip-agotado">[[#{producto.agotado}]]</span>
             </div>
-
-            <!-- HU12: Agregar o quitar producto de favoritos -->
-            <form sec:authorize="isAuthenticated()"
-                  th:action="@{/favorito/agregar}" method="post"
-                  class="mb-3">
-
-                <input type="hidden" name="idProducto"
-                       th:value="${producto.idProducto}"/>
-
-                <input type="hidden" name="retorno"
-                       th:value="@{/consultas/detalle/{id}(id=${producto.idProducto})}"/>
-
-                <button type="submit" class="btn-quitar w-100"
-                        th:text="${esFavorito} ? '♥ Quitar de favoritos' : '♡ Agregar a favoritos'">
-                </button>
-            </form>
-
-            <a sec:authorize="!isAuthenticated()"
-               th:href="@{/login}"
-               class="btn-quitar d-block w-100 mb-3">
-                ♡ Agregar a favoritos
-            </a>
 
             <!-- Producto disponible -->
             <th:block th:if="${producto.existencias > 0}">
@@ -292,7 +242,6 @@
     <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
         <div class="col" th:each="p, stat : ${recomendados}" th:if="${stat.index < 4}">
             <a th:href="@{/consultas/detalle/{id}(id=${p.idProducto})}" class="producto-card">
-
                 <div class="producto-foto">
                     <img th:if="${p.imagen != null}" th:src="${p.imagen}" th:alt="${p.nombre}"/>
                 </div>
@@ -304,7 +253,6 @@
                     <span class="producto-precio">[[${#numbers.formatCurrency(p.precio)}]]</span>
                 </div>
             </a>
-
         </div>
     </div>
 </section>

@@ -1,14 +1,11 @@
 package com.cosmi.controller;
 
 import com.cosmi.service.CategoriaService;
-import com.cosmi.service.FavoritoService;
 import com.cosmi.service.ProductoService;
 import com.cosmi.service.ResenaService;
 import com.cosmi.service.UsuarioService;
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.Set;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.security.core.Authentication;
@@ -30,20 +27,14 @@ public class ConsultaController {
     private final MessageSource messageSource;
     private final ResenaService resenaService;
     private final UsuarioService usuarioService;
-    private final FavoritoService favoritoService;
 
-    // HU3 y HU12: página del catálogo con todos los productos activos
+    //HU3: página del catálogo con todos los productos activos
     @GetMapping("/listado")
     public String listado(Model model) {
-
         var productos = productoService.getProductos(true);
         model.addAttribute("productos", productos);
-
         var categorias = categoriaService.getCategorias(true);
         model.addAttribute("categorias", categorias);
-
-        cargarFavoritos(model);
-
         return "consultas/listado";
     }
 
@@ -59,7 +50,6 @@ public class ConsultaController {
         }
         var categorias = categoriaService.getCategorias(true);
         model.addAttribute("categorias", categorias);
-        cargarFavoritos(model);
         return "consultas/listado";
     }
 
@@ -98,7 +88,6 @@ public class ConsultaController {
         model.addAttribute("precioSup", precioSup);
         var categorias = categoriaService.getCategorias(true);
         model.addAttribute("categorias", categorias);
-        cargarFavoritos(model);
         return "consultas/listado";
     }
 
@@ -122,42 +111,13 @@ public class ConsultaController {
         var usuarioOpt = usuarioService.getUsuarioPorCorreo(auth.getName());
         boolean compro = false;
         boolean yaReseno = false;
-        boolean esFavorito = false;
-
         if (usuarioOpt.isPresent()) {
             Integer idUsuario = usuarioOpt.get().getIdUsuario();
-
             compro = resenaService.compro(idUsuario, idProducto);
             yaReseno = resenaService.yaReseno(idUsuario, idProducto);
-
-            esFavorito = favoritoService.yaEsFavorito(idUsuario, idProducto);
         }
         model.addAttribute("compro", compro);
         model.addAttribute("yaReseno", yaReseno);
-        model.addAttribute("esFavorito", esFavorito);
         return "consultas/detalle";
-    }
-
-    // HU12: cargar los favoritos del cliente en el catálogo
-    private void cargarFavoritos(Model model) {
-
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-
-        if (auth != null && auth.isAuthenticated()
-                && !auth.getName().equals("anonymousUser")) {
-
-            var usuarioOpt = usuarioService.getUsuarioPorCorreo(auth.getName());
-
-            if (usuarioOpt.isPresent()) {
-                Integer idUsuario = usuarioOpt.get().getIdUsuario();
-
-                var favoritos = favoritoService.getFavoritos(idUsuario)
-                        .stream()
-                        .map(f -> f.getProducto().getIdProducto())
-                        .collect(java.util.stream.Collectors.toSet());
-
-                model.addAttribute("favoritos", favoritos);
-            }
-        }
     }
 }

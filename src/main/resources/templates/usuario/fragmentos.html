@@ -45,25 +45,11 @@
     </div>
 </section>
 
-
 <!-- 2 Fragmento del menú lateral del cliente -->
 <nav th:fragment="menuCliente(seccion)" class="menu-cliente">
-    <a th:href="@{/usuario/perfil}"
-       th:classappend="${seccion == 'perfil'} ? 'activo'">
-        [[#{usuario.perfil}]]
-    </a>
-
-    <a th:href="@{/pedido/misPedidos}"
-       th:classappend="${seccion == 'pedidos'} ? 'activo'">
-        [[#{plantilla.misPedidos}]]
-    </a>
-
-    <!-- HU12: Mis favoritos -->
-    <a th:href="@{/favorito/misFavoritos}"
-       th:classappend="${seccion == 'favoritos'} ? 'activo'">
-        Mis favoritos
-    </a>
-
+    <a th:href="@{/usuario/perfil}" th:classappend="${seccion == 'perfil'} ? 'activo'">[[#{usuario.perfil}]]</a>
+    <a th:href="@{/pedido/misPedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">[[#{plantilla.misPedidos}]]</a>
+    <!-- Mis favoritos: se agrega cuando Geovanna termine la HU12 -->
     <form method="post" th:action="@{/logout}">
         <button type="submit">[[#{sidebar.cerrarSesion}]]</button>
     </form>
