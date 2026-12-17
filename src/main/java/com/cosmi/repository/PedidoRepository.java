@@ -13,6 +13,12 @@ public interface PedidoRepository extends JpaRepository<Pedido, Integer> {
 
     List<Pedido> findAllByOrderByFechaDesc();
 
+    //HU18: pedidos de un estado, los más recientes primero (filtro del admin)
+    List<Pedido> findByEstadoOrderByFechaDesc(EstadoPedido estado);
+
+    //HU10: pedidos de un cliente, los más recientes primero
+    List<Pedido> findByUsuarioIdUsuarioOrderByFechaDesc(Integer idUsuario);
+
     // HU20: total vendido en el rango [desde, hasta), sin contar los pedidos del estado excluido (CANCELADO)
     @Query("select sum(p.total) from Pedido p "
             + "where p.fecha >= :desde and p.fecha < :hasta and p.estado <> :excluido")

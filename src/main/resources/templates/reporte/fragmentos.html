@@ -1,0 +1,54 @@
+<!-- 1 Fragmento con el filtro por rango de fechas (HU20) -->
+<section th:fragment="filtro">
+    <div class="admin-encabezado"><h1>[[#{reporte.titulo}]]</h1></div>
+    <section th:replace="~{general/fragmentos :: mensajes}"></section>
+    <form th:action="@{/reporte/listado}" method="get" class="d-flex flex-wrap align-items-start gap-3 mb-4">
+        <div>
+            <label for="desde" class="form-label">[[#{reporte.desde}]]</label>
+            <input type="date" id="desde" name="desde" class="form-control" th:value="${desde}" required
+                   th:classappend="${errorFechas != null} ? 'is-invalid'"/>
+            <div class="invalid-feedback" th:if="${errorFechas != null}">[[#{reporte.error.campo}]]</div>
+        </div>
+        <div>
+            <label for="hasta" class="form-label">[[#{reporte.hasta}]]</label>
+            <input type="date" id="hasta" name="hasta" class="form-control" th:value="${hasta}" required
+                   th:classappend="${errorFechas != null} ? 'is-invalid'"/>
+        </div>
+        <button type="submit" class="btn-cosmi" style="margin-top: 24px;">[[#{reporte.consultar}]]</button>
+    </form>
+    <div th:if="${errorFechas != null}" class="aviso aviso-error">[[${errorFechas}]]</div>
+</section>
+
+<!-- 2 Fragmento con el resultado: totales y top 5 en barras (HU20) -->
+<section th:fragment="resultado">
+    <th:block th:if="${hayDatos}">
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <div class="stat">
+                    <span class="titulo">[[#{reporte.totalVendido}]]</span>
+                    <strong>[[${#numbers.formatCurrency(totalVendido)}]]</strong>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="stat">
+                    <span class="titulo">[[#{reporte.cantidadPedidos}]]</span>
+                    <strong>[[${cantidadPedidos}]]</strong>
+                </div>
+            </div>
+        </div>
+
+        <section class="cosmi-card">
+            <h3 class="titulo-card mb-3">[[#{reporte.top5}]]</h3>
+            <p th:if="${#lists.isEmpty(top)}" class="nota">[[#{reporte.sinVentas}]]</p>
+            <!-- La barra más larga es la del primero (ya viene ordenado de mayor a menor) -->
+            <div th:each="t : ${top}" class="top-fila">
+                <strong>[[${t.nombre}]]</strong>
+                <progress class="barra" th:value="${t.cantidad}" th:max="${top[0].cantidad}"></progress>
+                <span class="text-end">[[${t.cantidad}]] [[#{reporte.unid}]]</span>
+            </div>
+        </section>
+    </th:block>
+    <p class="nota mt-3">[[#{reporte.nota}]]</p>
+</section>
+
+

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- HU20: reportes de ventas (Figma: Admin Reportes y Fechas inválidas) -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <div class="admin-layout">
+            <aside th:replace="~{general/menuAdmin :: sidebar('reportes')}"></aside>
+            <main class="admin-main">
+                <section th:replace="~{reporte/fragmentos :: filtro}"></section>
+                <section th:replace="~{reporte/fragmentos :: resultado}"></section>
+            </main>
+        </div>
+    </body>
+</html>

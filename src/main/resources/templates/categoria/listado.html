@@ -1,15 +1,14 @@
 <!DOCTYPE html>
+<!-- HU16: categorías (Figma: Admin Categorias) -->
 <html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
-        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
-
         <div class="admin-layout">
             <aside th:replace="~{general/menuAdmin :: sidebar('categorias')}"></aside>
-
             <main class="admin-main">
-                <h1>[[#{sidebar.categorias}]]</h1>
-                <div class="row g-4 align-items-start">
+                <div class="admin-encabezado"><h1>[[#{sidebar.categorias}]]</h1></div>
+                <section th:replace="~{general/fragmentos :: mensajes}"></section>
+                <div class="row g-4 align-items-start mt-4">
                     <div class="col-lg-8">
                         <section th:replace="~{categoria/fragmentos :: listado}"></section>
                     </div>
@@ -19,7 +18,6 @@
                 </div>
             </main>
         </div>
-
         <script th:src="@{/js/modulos/categoria.js}"></script>
     </body>
 </html>

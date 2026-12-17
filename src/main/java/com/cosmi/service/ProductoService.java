@@ -75,10 +75,10 @@ public class ProductoService {
         producto.setActivo(!producto.isActivo());
     }
 
-    //HU3: se llama a la consulta derivada que busca por nombre
+    //HU3: se llama a la consulta JPQL que busca por nombre o marca
     @Transactional(readOnly = true)
     public List<Producto> buscarPorNombre(String nombre) {
-        return productoRepository.findByNombreContainingIgnoreCaseAndActivoTrueOrderByNombreAsc(nombre.trim());
+        return productoRepository.consultaBusqueda(nombre.trim());
     }
 
     //HU5: se llaman las consultas derivadas según los filtros
@@ -94,4 +94,11 @@ public class ProductoService {
             return productoRepository.findByPrecioBetweenAndActivoTrueOrderByPrecioAsc(precioInf, precioSup);
         }
     }
+
+    //HU14: recomendaciones según el tipo de piel del cliente (incluye los productos para todo tipo de piel)
+    @Transactional(readOnly = true)
+    public List<Producto> getRecomendados(String tipoPiel) {
+        return productoRepository.consultaRecomendados(tipoPiel);
+    }
 }
+

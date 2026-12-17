@@ -12,17 +12,17 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-// HU20. La ruta /admin/** ya exige el rol ADMIN en la tabla ruta
+// HU20. La ruta /reporte/listado exige el rol ADMIN en la tabla ruta
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/admin/reportes")
+@RequestMapping("/reporte")
 public class ReporteController {
 
     private final ReporteService reporteService;
     private final MessageSource messageSource;
 
-    // http://localhost:8080/admin/reportes?desde=2026-11-01&hasta=2026-11-30
-    @GetMapping
+    // http://localhost:8080/reporte/listado?desde=2026-12-01&hasta=2026-12-31
+    @GetMapping("/listado")
     public String reportes(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
@@ -38,14 +38,15 @@ public class ReporteController {
         model.addAttribute("hasta", hasta);
 
         if (desde.isAfter(hasta)) {
-            model.addAttribute("error",
+            model.addAttribute("errorFechas",
                     messageSource.getMessage("reporte.error.fechas", null, Locale.getDefault()));
-            return "admin/reportes";
+            return "reporte/listado";
         }
         model.addAttribute("totalVendido", reporteService.totalVendido(desde, hasta));
         model.addAttribute("cantidadPedidos", reporteService.cantidadPedidos(desde, hasta));
         model.addAttribute("top", reporteService.top5Productos(desde, hasta));
         model.addAttribute("hayDatos", true);
-        return "admin/reportes";
+        return "reporte/listado";
     }
 }
+
