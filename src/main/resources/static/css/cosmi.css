@@ -57,8 +57,6 @@ a:hover { color: var(--bordo-oscuro); }
     background: var(--ink); color: var(--white) !important; font-weight: 600; font-size: 15px;
     padding: 12px 22px; border-radius: 999px;
 }
-
-/* ---------- Tarjetas ---------- */
 .cosmi-card {
     background: var(--white);
     border: 1px solid var(--borde-card);
@@ -73,7 +71,6 @@ h3.titulo-card, .titulo-card { font-size: 20px; font-weight: 600; margin-bottom:
 .vacio p { color: var(--muted); max-width: 520px; margin: 0 auto 16px; }
 .vacio .acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-/* ---------- Formularios ---------- */
 .campo { margin-bottom: 16px; }
 .form-label { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
 .form-control, .form-select {
@@ -92,7 +89,6 @@ textarea.form-control { min-height: 64px; }
 .form-check-input:focus { box-shadow: 0 0 0 3px rgba(156, 61, 84, 0.12); border-color: var(--bordo); }
 .form-check-label { font-size: 14px; }
 
-/* ---------- Botones ---------- */
 .btn-cosmi, .btn-cosmi-outline, .btn-cosmi-dark, .btn-cosmi-peligro {
     display: inline-block; border-radius: 999px; padding: 11px 22px;
     font-weight: 600; font-size: 15px; line-height: 1.2; cursor: pointer; text-align: center;
@@ -111,14 +107,12 @@ textarea.form-control { min-height: 64px; }
 }
 .btn-chico { padding: 7px 16px; font-size: 13px; }
 
-/* ---------- Avisos (mensajes dentro de la página, como en Figma) ---------- */
 .aviso { border-radius: 10px; padding: 11px 12px; font-size: 13px; margin-bottom: 14px; }
 .aviso-error { background: var(--err-bg); color: var(--err); }
 .aviso-ok { background: var(--ok-bg); color: var(--ok); }
 .aviso-warn { background: var(--warn-bg); color: var(--warn); }
 .aviso-rosa { background: var(--rosa-bg); color: var(--bordo); }
 
-/* ---------- Pantalla de acceso (login + registro + recuperar) ---------- */
 .acceso { padding-top: 48px; padding-bottom: 60px; }
 .acceso .cosmi-card { height: 100%; }
 .link-olvido { display: inline-block; font-size: 13px; color: var(--bordo); margin-bottom: 14px; }
@@ -131,7 +125,6 @@ textarea.form-control { min-height: 64px; }
 .recuperar .campo { flex: 1 1 260px; margin-bottom: 0; }
 .recuperar .btn-cosmi-dark { white-space: nowrap; }
 
-/* ---------- Inicio ---------- */
 .hero { padding: 56px 0 40px; }
 .hero .etiqueta { color: var(--salvia); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .hero h1 { font-size: 52px; line-height: 1.12; margin: 14px 0 18px; }
@@ -142,7 +135,6 @@ textarea.form-control { min-height: 64px; }
 .seccion-titulo h2 { font-size: 22px; font-weight: 600; margin: 0; }
 .seccion-titulo a { font-size: 14px; }
 
-/* ---------- Tarjetas de categoría y de producto ---------- */
 .categoria-card { display: block; background: var(--white); border: 1px solid var(--borde-card);
     border-radius: 16px; padding: 22px 28px; font-size: 16px; font-weight: 600; color: var(--ink); }
 .categoria-card:hover { border-color: var(--bordo); color: var(--ink); }
@@ -157,7 +149,6 @@ textarea.form-control { min-height: 64px; }
 .producto-precio { font-size: 14px; }
 .producto-agotado { font-size: 12px; font-weight: 600; color: var(--err); }
 
-/* ---------- Filtros del catálogo ---------- */
 .filtros .grupo { margin-bottom: 20px; }
 .filtros .grupo-titulo { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 .filtros .form-check { margin-bottom: 4px; }
@@ -168,7 +159,6 @@ textarea.form-control { min-height: 64px; }
 .busqueda-sola { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 18px; }
 .busqueda-sola .campo { flex: 1; margin-bottom: 0; }
 
-/* ---------- Detalle ---------- */
 .migas { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 .migas a { color: var(--bordo); }
 .detalle-foto { background: var(--placeholder); border-radius: 16px; height: 420px; overflow: hidden;
@@ -188,14 +178,12 @@ textarea.form-control { min-height: 64px; }
 .detalle .texto-largo { color: var(--muted); font-size: 14px; }
 .separador { border: 0; border-top: 1px solid var(--borde-card); margin: 18px 0; opacity: 1; }
 
-/* ---------- Reseñas (HU13) ---------- */
 .calificacion { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
 .estrellas { color: var(--ink); letter-spacing: 1px; }
 .resena-item { background: var(--white); border: 1px solid var(--borde-card); border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; }
 .resena-item .autor { font-size: 13px; font-weight: 600; }
 .resena-item p { margin: 4px 0 0; font-size: 14px; }
 
-/* ---------- Carrito (HU6–HU8) ---------- */
 .carrito-item { display: flex; align-items: center; gap: 20px; background: var(--white);
     border: 1px solid var(--borde-card); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
 .carrito-item .foto { width: 88px; height: 88px; border-radius: 10px; background: var(--placeholder); object-fit: cover; flex-shrink: 0; }
@@ -211,13 +199,11 @@ textarea.form-control { min-height: 64px; }
 .resumen .fila { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; }
 .resumen .total { font-size: 19px; font-weight: 700; margin: 6px 0 16px; }
 
-/* ---------- Página de error (403) ---------- */
 .error-pagina { text-align: center; padding: 120px 0; }
 .error-pagina .codigo { font-size: 88px; font-weight: 700; color: var(--bordo); line-height: 1; }
 .error-pagina h1 { font-size: 30px; margin: 22px 0 10px; }
 .error-pagina p { color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
 
-/* ---------- Panel de administración ---------- */
 .admin-layout { display: flex; min-height: 100vh; }
 .admin-sidebar { width: 240px; flex-shrink: 0; background: var(--sidebar); color: var(--white); padding: 28px 16px; }
 .admin-sidebar .marca { font-size: 22px; font-weight: 700; }
@@ -263,7 +249,6 @@ textarea.form-control { min-height: 64px; }
 .link-ok { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; font-size: 14px; color: var(--ok); cursor: pointer; }
 .link-estado:hover, .link-editar:hover, .link-accion:hover, .link-peligro:hover, .link-ok:hover { text-decoration: underline; }
 
-/* Filtros tipo "píldora" (pedidos del admin) */
 .pildoras { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .pildora { border: 1px solid var(--borde-input); background: var(--white); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 13px; }
 .pildora.activo { background: var(--ink); border-color: var(--ink); color: var(--white); font-weight: 600; }
@@ -273,7 +258,6 @@ textarea.form-control { min-height: 64px; }
 .detalle-pedido .linea { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
 .detalle-pedido .total { font-weight: 700; }
 
-/* Usuarios y reportes */
 .buscador { width: 300px; }
 .select-rol { width: 160px; min-height: 36px; height: 36px; padding: 6px 30px 6px 10px; font-size: 13px; }
 .top-fila { display: grid; grid-template-columns: 240px 1fr 70px; align-items: center; gap: 14px; font-size: 13px; margin: 10px 0; }
@@ -283,7 +267,6 @@ progress.barra::-webkit-progress-bar { background: var(--thead); border-radius: 
 progress.barra::-webkit-progress-value { background: var(--bordo); border-radius: 999px; }
 progress.barra::-moz-progress-bar { background: var(--bordo); border-radius: 999px; }
 
-/* ---------- Menú del cliente (perfil) ---------- */
 .menu-cliente { display: flex; flex-direction: column; gap: 4px; }
 .menu-cliente a, .menu-cliente button { display: block; width: 100%; text-align: left; padding: 11px 14px;
     border-radius: 10px; font-size: 14px; color: var(--ink); background: none; border: 0; font-family: inherit; }
@@ -291,7 +274,6 @@ progress.barra::-moz-progress-bar { background: var(--bordo); border-radius: 999
 .menu-cliente a:hover, .menu-cliente button:hover { background: var(--placeholder); }
 .menu-cliente form { margin: 0; }
 
-/* ---------- Mis pedidos (HU9 y HU10) ---------- */
 .pedido-card { margin-bottom: 16px; padding: 22px 24px; }
 .pedido-titulo { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
 .estado-pill { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }

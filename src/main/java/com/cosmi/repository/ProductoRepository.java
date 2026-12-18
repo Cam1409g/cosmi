@@ -24,9 +24,10 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
 
     public List<Producto> findByCategoriaIdCategoriaAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(Integer idCategoria, double precioInf, double precioSup);
 
-    public List<Producto> findByTipoPielAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(String tipoPiel, double precioInf, double precioSup);
+    //HU5: el tipo de piel se busca dentro de una lista (el elegido y "todas")
+    public List<Producto> findByTipoPielInAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(List<String> tiposPiel, double precioInf, double precioSup);
 
-    public List<Producto> findByCategoriaIdCategoriaAndTipoPielAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(Integer idCategoria, String tipoPiel, double precioInf, double precioSup);
+    public List<Producto> findByCategoriaIdCategoriaAndTipoPielInAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(Integer idCategoria, List<String> tiposPiel, double precioInf, double precioSup);
 
     //HU16: para saber si una categoría tiene productos activos
     public boolean existsByCategoriaIdCategoriaAndActivoTrue(Integer idCategoria);

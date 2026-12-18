@@ -82,14 +82,17 @@ public class ProductoService {
     }
 
     //HU5: se llaman las consultas derivadas según los filtros
+    //El tipo de piel incluye también los productos para todo tipo de piel, igual que las recomendaciones
     @Transactional(readOnly = true)
     public List<Producto> consultaFiltros(Integer idCategoria, String tipoPiel, double precioInf, double precioSup) {
         if (idCategoria != null && tipoPiel != null) { //categoría, tipo de piel y precio
-            return productoRepository.findByCategoriaIdCategoriaAndTipoPielAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(idCategoria, tipoPiel, precioInf, precioSup);
+            return productoRepository.findByCategoriaIdCategoriaAndTipoPielInAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(
+                    idCategoria, List.of(tipoPiel, "todas"), precioInf, precioSup);
         } else if (idCategoria != null) { //categoría y precio
             return productoRepository.findByCategoriaIdCategoriaAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(idCategoria, precioInf, precioSup);
         } else if (tipoPiel != null) { //tipo de piel y precio
-            return productoRepository.findByTipoPielAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(tipoPiel, precioInf, precioSup);
+            return productoRepository.findByTipoPielInAndPrecioBetweenAndActivoTrueOrderByPrecioAsc(
+                    List.of(tipoPiel, "todas"), precioInf, precioSup);
         } else { //solo precio
             return productoRepository.findByPrecioBetweenAndActivoTrueOrderByPrecioAsc(precioInf, precioSup);
         }
