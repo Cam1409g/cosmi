@@ -1,11 +1,12 @@
 package com.cosmi.controller;
 
+import org.springframework.context.i18n.LocaleContextHolder;
 import com.cosmi.service.CategoriaService;
+import com.cosmi.service.FavoritoService;
 import com.cosmi.service.ProductoService;
 import com.cosmi.service.ResenaService;
 import com.cosmi.service.UsuarioService;
 import java.util.ArrayList;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.security.core.Authentication;
@@ -27,14 +28,20 @@ public class ConsultaController {
     private final MessageSource messageSource;
     private final ResenaService resenaService;
     private final UsuarioService usuarioService;
+    private final FavoritoService favoritoService;
 
-    //HU3: página del catálogo con todos los productos activos
+    // HU3 y HU12: página del catálogo con todos los productos activos
     @GetMapping("/listado")
     public String listado(Model model) {
+
         var productos = productoService.getProductos(true);
         model.addAttribute("productos", productos);
+
         var categorias = categoriaService.getCategorias(true);
         model.addAttribute("categorias", categorias);
+
+        cargarFavoritos(model);
+
         return "consultas/listado";
     }
 
@@ -42,7 +49,7 @@ public class ConsultaController {
     @GetMapping("/buscar")
     public String buscar(@RequestParam(required = false) String nombre, Model model) {
         if (nombre == null || nombre.isBlank()) { //no escribió nada
-            model.addAttribute("errorConsulta", messageSource.getMessage("busqueda.vacia", null, Locale.getDefault()));
+            model.addAttribute("errorConsulta", messageSource.getMessage("busqueda.vacia", null, LocaleContextHolder.getLocale()));
             model.addAttribute("productos", productoService.getProductos(true));
         } else {
             model.addAttribute("productos", productoService.buscarPorNombre(nombre));
@@ -50,6 +57,7 @@ public class ConsultaController {
         }
         var categorias = categoriaService.getCategorias(true);
         model.addAttribute("categorias", categorias);
+        cargarFavoritos(model);
         return "consultas/listado";
     }
 
@@ -75,7 +83,7 @@ public class ConsultaController {
         }
 
         if (inferior > superior) {
-            model.addAttribute("errorConsulta", messageSource.getMessage("consulta.error", null, Locale.getDefault()));
+            model.addAttribute("errorConsulta", messageSource.getMessage("consulta.error", null, LocaleContextHolder.getLocale()));
             model.addAttribute("productos", new ArrayList<>());
         } else {
             var productos = productoService.consultaFiltros(idCategoria, piel, inferior, superior);
@@ -88,6 +96,7 @@ public class ConsultaController {
         model.addAttribute("precioSup", precioSup);
         var categorias = categoriaService.getCategorias(true);
         model.addAttribute("categorias", categorias);
+        cargarFavoritos(model);
         return "consultas/listado";
     }
 
@@ -111,13 +120,29 @@ public class ConsultaController {
         var usuarioOpt = usuarioService.getUsuarioPorCorreo(auth.getName());
         boolean compro = false;
         boolean yaReseno = false;
+        boolean esFavorito = false;
+
         if (usuarioOpt.isPresent()) {
             Integer idUsuario = usuarioOpt.get().getIdUsuario();
+
             compro = resenaService.compro(idUsuario, idProducto);
             yaReseno = resenaService.yaReseno(idUsuario, idProducto);
+
+            esFavorito = favoritoService.esFavorito(idUsuario, idProducto);
         }
         model.addAttribute("compro", compro);
         model.addAttribute("yaReseno", yaReseno);
+        model.addAttribute("esFavorito", esFavorito);
         return "consultas/detalle";
     }
+
+    // HU12: ids de los favoritos del cliente, para pintar los corazones del catálogo
+    private void cargarFavoritos(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        var usuarioOpt = usuarioService.getUsuarioPorCorreo(auth.getName());
+        if (usuarioOpt.isPresent()) {
+            model.addAttribute("favoritos", favoritoService.getIdsFavoritos(usuarioOpt.get().getIdUsuario()));
+        }
+    }
 }
+

@@ -13,5 +13,12 @@
             <button type="submit">[[#{sidebar.cerrarSesion}]]</button>
         </form>
     </nav>
+    <!-- Selector de idioma -->
+    <div class="idioma idioma-admin" th:title="#{plantilla.idioma}">
+        <a href="?lang=es_CR" th:classappend="${#locale.language == 'es'} ? 'activo'">ES</a>
+        <a href="?lang=en_CR" th:classappend="${#locale.language == 'en'} ? 'activo'">EN</a>
+    </div>
 </aside>
+
+
 

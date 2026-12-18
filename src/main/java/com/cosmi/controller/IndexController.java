@@ -9,6 +9,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequiredArgsConstructor
@@ -40,5 +41,10 @@ public class IndexController {
         }
         return "index";
     }
-}
 
+    //Página de acceso denegado: acepta GET y POST, porque Spring Security
+    @RequestMapping("/acceso_denegado")
+    public String accesoDenegado() {
+        return "acceso_denegado";
+    }
+}

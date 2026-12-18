@@ -103,6 +103,23 @@ create table detalle_pedido (
   foreign key fk_detpedido_producto (id_producto) references producto(id_producto))
   ENGINE = InnoDB;
 
+
+-- Tabla de favoritos (HU12)
+-- Un cliente no puede guardar dos veces el mismo producto
+CREATE TABLE favorito (
+  id_favorito INT NOT NULL AUTO_INCREMENT,
+  id_usuario INT NOT NULL,
+  id_producto INT NOT NULL,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_favorito),
+  UNIQUE (id_usuario, id_producto),
+  FOREIGN KEY fk_favorito_usuario (id_usuario)
+    REFERENCES usuario(id_usuario),
+  FOREIGN KEY fk_favorito_producto (id_producto)
+    REFERENCES producto(id_producto)
+) ENGINE = InnoDB;
+
+
 -- Tabla de reseñas (HU13): una reseña por cliente y producto
 create table resena (
   id_resena INT NOT NULL AUTO_INCREMENT,
@@ -203,8 +220,6 @@ INSERT INTO resena (id_producto, id_usuario, calificacion, comentario) VALUES
 (1, 3, 5, 'Me controla el brillo todo el día y no deja sensación pegajosa.');
 
 -- Inserción de rutas con roles específicos
--- Como en el proyecto del profe, cada ruta se protege por separado:
--- 1 = ADMIN y 2 = CLIENTE (el admin también tiene el rol CLIENTE)
 INSERT INTO ruta (ruta, id_rol) VALUES
 ('/producto/listado', 1),
 ('/producto/modificar/**', 1),
@@ -226,6 +241,9 @@ INSERT INTO ruta (ruta, id_rol) VALUES
 ('/carrito/**', 2),
 ('/facturar/carrito', 2),
 ('/pedido/misPedidos', 2),
+('/favorito/misFavoritos', 2),
+('/favorito/agregar', 2),
+('/favorito/eliminar', 2),
 ('/resena/guardar', 2),
 ('/usuario/perfil', 2),
 ('/usuario/modificar/**', 2),
