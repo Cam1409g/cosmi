@@ -5,21 +5,13 @@ import java.io.Serializable;
 import lombok.Getter;
 import lombok.Setter;
 
+// HU12: producto que un cliente guardó en sus favoritos
 @Entity
 @Getter
 @Setter
-@Table(
-        name = "favorito",
-        uniqueConstraints = {
-            @UniqueConstraint(
-                    columnNames = {"id_usuario", "id_producto"}
-            )
-        }
-)
+@Table(name = "favorito")
 public class Favorito implements Serializable {
-
     private static final long serialVersionUID = 1L;
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_favorito")

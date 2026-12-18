@@ -1,8 +1,10 @@
 package com.cosmi.controller;
 
+import org.springframework.context.i18n.LocaleContextHolder;
 import com.cosmi.service.FavoritoService;
 import com.cosmi.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+// HU12: favoritos del cliente. Las tres rutas son solo para CLIENTE en la tabla ruta.
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/favorito")
@@ -18,63 +21,45 @@ public class FavoritoController {
 
     private final FavoritoService favoritoService;
     private final UsuarioService usuarioService;
+    private final MessageSource messageSource;
 
-    // HU12: mostrar los favoritos del cliente
+    // http://localhost:8080/favorito/misFavoritos
     @GetMapping("/misFavoritos")
     public String misFavoritos(Model model) {
         Integer idUsuario = usuarioService.getIdUsuarioActual();
-
-        model.addAttribute("favoritos",
-                favoritoService.getFavoritos(idUsuario));
-
+        model.addAttribute("favoritos", favoritoService.getFavoritos(idUsuario));
         return "favorito/misFavoritos";
     }
 
-    // HU12: agregar o quitar un producto de favoritos
+    // Agrega o quita el producto (el corazón del catálogo y el botón del detalle)
     @PostMapping("/agregar")
     public String agregar(@RequestParam Integer idProducto,
             @RequestParam(required = false) String retorno,
             RedirectAttributes redirectAttributes) {
-
         Integer idUsuario = usuarioService.getIdUsuarioActual();
-
         try {
-            boolean agregado = favoritoService.agregar(idUsuario, idProducto);
-
-            if (agregado) {
-                redirectAttributes.addFlashAttribute("todoOk",
-                        "Producto agregado a favoritos.");
-            } else {
-                redirectAttributes.addFlashAttribute("todoOk",
-                        "Producto eliminado de favoritos.");
-            }
-
+            boolean agregado = favoritoService.alternar(idUsuario, idProducto);
+            String clave = agregado ? "favorito.agregado" : "favorito.quitado";
+            redirectAttributes.addFlashAttribute("todoOk",
+                    messageSource.getMessage(clave, null, LocaleContextHolder.getLocale()));
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error",
-                    "No se pudo actualizar el producto en favoritos.");
+                    messageSource.getMessage("favorito.error", null, LocaleContextHolder.getLocale()));
         }
-
-        // Validar que el retorno sea una ruta interna permitida
-        if (retorno != null && retorno.startsWith("/consultas/")
-                && !retorno.startsWith("//") && !retorno.contains("..")) {
+        // Solo se regresa a páginas del catálogo (evita redirigir a otro sitio)
+        if (retorno != null && retorno.startsWith("/consultas/") && !retorno.contains("..")) {
             return "redirect:" + retorno;
         }
-
         return "redirect:/favorito/misFavoritos";
     }
 
-    // HU12: quitar un producto de favoritos
+    // Quitar desde la lista de favoritos
     @PostMapping("/eliminar")
-    public String eliminar(@RequestParam Integer idProducto,
-            RedirectAttributes redirectAttributes) {
-
-        Integer idUsuario = usuarioService.getIdUsuarioActual();
-
-        favoritoService.eliminar(idUsuario, idProducto);
-
+    public String eliminar(@RequestParam Integer idProducto, RedirectAttributes redirectAttributes) {
+        favoritoService.quitar(usuarioService.getIdUsuarioActual(), idProducto);
         redirectAttributes.addFlashAttribute("todoOk",
-                "Producto eliminado de favoritos.");
-
+                messageSource.getMessage("favorito.quitado", null, LocaleContextHolder.getLocale()));
         return "redirect:/favorito/misFavoritos";
     }
 }
+
