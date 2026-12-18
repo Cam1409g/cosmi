@@ -1,10 +1,10 @@
 package com.cosmi.controller;
 
+import org.springframework.context.i18n.LocaleContextHolder;
 import com.cosmi.domain.Producto;
 import com.cosmi.service.CategoriaService;
 import com.cosmi.service.ProductoService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
@@ -52,7 +52,7 @@ public class ProductoController {
         Optional<Producto> productoOpt = productoService.getProducto(idProducto);
         if (productoOpt.isEmpty()) {
             redirectAttributes.addFlashAttribute("error",
-                    messageSource.getMessage("producto.error01", null, Locale.getDefault()));
+                    messageSource.getMessage("producto.error01", null, LocaleContextHolder.getLocale()));
             return "redirect:/producto/listado";
         }
         var productos = productoService.getProductos(false);
@@ -85,7 +85,7 @@ public class ProductoController {
             }
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
 
         return "redirect:/producto/listado";
     }
@@ -108,7 +108,7 @@ public class ProductoController {
             mensaje = "producto.error03";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
 
         return "redirect:/producto/listado";
     }
@@ -126,13 +126,13 @@ public class ProductoController {
             mensaje = "producto.error01";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
 
         return "redirect:/producto/listado";
     }
     //HU15: la imagen solo puede ser JPG o PNG y pesar 2 MB o menos
     private boolean imagenValida(MultipartFile imagenFile) {
-        if (imagenFile.getSize() > 2 * 1024 * 1024) {
+        if (imagenFile.getSize() > 2 * 1024 * 1024) {   // más de 2 MB error
             return false;
         }
         String tipo = imagenFile.getContentType();
