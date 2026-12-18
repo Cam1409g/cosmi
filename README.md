@@ -1,82 +1,84 @@
-# Cosmi
+Cosmi 
+Proyecto final del curso SC-403 Desarrollo de Aplicaciones Web y Patrones de la Universidad Fidélitas.
+Cosmi es una tienda en línea de cosméticos y skincare. La idea es que los clientes puedan comprar productos según su tipo de piel y que la tienda pueda llevar el control de su catálogo, inventario, pedidos y ventas desde un solo lugar.
+¿Qué problema resuelve?
+Muchas tiendas pequeñas de cosméticos venden solo por Instagram o WhatsApp. La información de los productos queda regada en publicaciones y mensajes, el inventario se lleva a mano y es fácil vender algo que ya no hay. Además, a las clientas les cuesta saber qué producto les sirve para su tipo de piel.
+Con Cosmi quisimos juntar todo eso en una sola página: catálogo con existencias reales, compra en línea, recomendaciones por tipo de piel y reseñas solo de personas que de verdad compraron el producto.
+Estado del proyecto
+Entrega final. Tenemos implementadas las 20 historias de usuario y la página funciona en español e inglés.
 
-**Cosmi · Tienda en línea de cosméticos y skincare**
-Proyecto final del curso SC-403 Desarrollo de Aplicaciones Web y Patrones, Universidad Fidélitas.
+Integrantes
+Integrante	Usuario de GitHub	Avance 1	Avance 2	Avance 3
+Britzel Valeria Reyes Jiménez	britzelreyes12-hash	Planteamiento del proyecto	HU6, HU7, HU8, HU15, HU18 (carrito, pedido, productos con imagen y estados del pedido)	HU19 y HU20 (usuarios y reportes)
+Geovanna Jazmín Castro Sánchez	Geo2030	Historias de usuario y backlog	HU16 (categorías)	HU12 (favoritos) y textos en inglés
+Camila María Rodríguez Marchena	Cam1409g	Prototipo en Figma y mapa de navegación	HU3, HU4, HU5 (catálogo, búsqueda, detalle y filtros), navbar y estilos	Spring Security, HU9, HU10, HU13, HU14, reestructuración y diseño final
+María Susana Fallas Fallas	susi28fallas-cyber	Modelo de datos y repositorio	HU1, HU17 (registro, login e inventario) y script de la base	HU2 y HU11 (recuperar contraseña y perfil)
 
-Cosmi es una aplicación web donde los clientes compran cosméticos y productos de skincare según su tipo de piel, y donde la administración controla el catálogo, el inventario, los pedidos y las ventas.
+Cada una trabajó en su propia rama (feature/nombre) y los cambios entraban a main por pull request, revisado por otra compañera.
+¿Qué se puede hacer en Cosmi?
+Sin iniciar sesión
+Ver las categorías y los productos.
+Buscar por nombre o marca y filtrar por categoría, tipo de piel y precio.
+Ver el detalle de cada producto, con ingredientes, reseñas y si está agotado.
+Registrarse (llega un correo para activar la cuenta) e iniciar sesión.
+Recuperar la contraseña por correo.
+Cambiar el idioma con el botón ES / EN.
+Como cliente
+Agregar productos al carrito, cambiar cantidades y quitarlos.
+Hacer la compra. Es todo o nada: si un producto no alcanza, no se guarda nada.
+Ver sus pedidos y en qué estado van.
+Editar su perfil y su tipo de piel.
+Ver productos recomendados para su tipo de piel en el inicio.
+Guardar productos en favoritos con el corazón ♡.
+Dejar una reseña, pero solo de productos que compró y que ya le llegaron (una por producto).
+Como administrador
+Agregar, editar y desactivar productos con imagen (JPG o PNG de máximo 2 MB).
+Manejar las categorías.
+Revisar el inventario y ajustar existencias (se marcan los que tienen 5 o menos).
+Ver los pedidos, filtrarlos por estado, cambiarles el estado y cancelarlos (al cancelar, las existencias vuelven al inventario).
+Cambiar el rol y el estado de los usuarios.
+Ver reportes de ventas por rango de fechas.
 
-**Problema que resuelve:** muchas tiendas pequeñas de cosméticos venden por redes sociales, con la información de los productos dispersa y el inventario llevado a mano. Además, a los clientes les cuesta escoger productos adecuados para su tipo de piel. Cosmi centraliza la venta en línea, muestra información completa de cada producto, recomienda productos según el tipo de piel y ayuda a la tienda a controlar su inventario y sus pedidos.
+El admin también tiene el rol de cliente para poder comprar. Si un cliente intenta entrar a una página de administración, le sale acceso denegado.
 
-## Integrantes y división del trabajo
+Tecnologías que usamos
+Java 21 con Spring Boot, Maven y Lombok
+Thymeleaf y Bootstrap (con nuestros propios estilos en cosmi.css, siguiendo el Figma)
+Spring Data JPA con MySQL
+Spring Security con contraseñas en BCrypt y permisos guardados en la tabla ruta
+Firebase Storage para las imágenes de los productos
+Spring Mail para los correos de activación y de recuperar contraseña
+messages.properties y messages_en.properties para los dos idiomas
+@Transactional para la compra y la cancelación de pedidos
+Base de datos
 
+Tiene 10 tablas: usuario, rol, usuario_rol, ruta, categoria, producto, pedido, detalle_pedido, resena y favorito.
 
-| Reyes Jiménez Britzel Valeria | britzelreyes12-hash | Planteamiento del proyecto (formato IEEE) | HU6, HU7, HU8, HU15, HU18: carrito, pedido, productos con imagen y estados de pedido |
-| Castro Sánchez Geovanna Jazmín | Geo2030 | 20 historias de usuario, criterios de aceptación y priorización del backlog | HU16: CRUD de categorías |
-| Rodríguez Marchena Camila María | Cam1409g | Prototipo en Figma, mapa de navegación, paleta y moodboard | HU3, HU4, HU5: catálogo, búsqueda, detalle y filtros; navbar, footer y estilos del prototipo |
-| Fallas Fallas María Susana | susi28fallas-cyber | Modelo de datos, viabilidad técnica, repositorio y README | HU1, HU17: registro, inicio de sesión e inventario; base del proyecto y script de base de datos |
+Las tablas transaccionales son pedido y detalle_pedido: cada compra crea el pedido con su detalle y rebaja las existencias en una sola transacción.
 
-Cada integrante trabaja en su propia rama (`feature/<nombre>`). Los cambios llegan a `main` por pull request revisado por otra integrante.
+¿Cómo correr el proyecto?
 
-## Roles del sistema
+Necesitás: JDK 21 o superior, MySQL 8 y NetBeans (o cualquier IDE que use Maven).
 
-- **Visitante:** ve el catálogo, busca, filtra y se registra.
-- **Cliente:** compra y da seguimiento a sus pedidos. En el Avance 3: favoritos, reseñas, historial y recomendaciones según su tipo de piel.
-- **Administrador:** gestiona productos, categorías, inventario y pedidos. En el Avance 3: usuarios y reportes.
+Clonar el repositorio:
+git clone https://github.com/Cam1409g/cosmi.git
+Abrir MySQL Workbench con el usuario root y correr completo el archivo src/main/resources/creaTablas.sql. Ese script crea la base cosmi, el usuario usuario_cosmi (clave cosmi1234), las tablas, las rutas y los datos de prueba.
+Poner la llave de Firebase en src/main/resources/firebase/. No está en el repositorio por seguridad, hay que pedírsela al equipo.
+Para que funcionen los correos, crear un archivo config-local.properties en la raíz del proyecto (al lado del pom.xml) con esto:
 
-## Tecnologías
+En NetBeans hacer Clean and Build y después Run.
+Entrar a http://localhost:8080
+Usuarios para probar
+Rol	Correo	Contraseña	¿Qué tiene?
+Administrador (también cliente)	admin@cosmi.com	admin123	Acceso a toda la administración
+Cliente	ana@cosmi.com	cliente123	Piel grasa, un pedido entregado, uno pendiente y una reseña
+Cliente	cliente@cosmi.com	cliente123	Cliente nueva, sin pedidos
+Seguridad del repositorio
 
-- Java 21 con Spring Boot 4.1.1, Lombok y Maven
-- Thymeleaf + Bootstrap, Font Awesome y jQuery (webjars)
-- Estilos propios del prototipo en `static/css/cosmi.css`, sobre Bootstrap
-- Spring Data JPA con MySQL 8 (las tablas las crea `creaTablas.sql`)
-- Textos centralizados en `messages.properties`
-- Firebase Storage para las imágenes de los productos (HU15)
-- Transacciones (`@Transactional`) al realizar y cancelar pedidos
-- Seguridad: por ahora el inicio de sesión usa la sesión HTTP, y `AdminInterceptor` devuelve 403 a quien no es ADMIN en `/admin/**`. Se cambiará por Spring Security cuando se vea en el curso.
+En el .gitignore dejamos fuera la carpeta target/, la llave de Firebase y el config-local.properties, para no subir contraseñas ni llaves a GitHub.
 
-## Avance 2: implementación y funciones
+Enlaces
+Prototipo en Figma: https://www.figma.com/design/YTRDfeklPxLth9EvXhcFM2/Prop-Cosmi
+Artículo científico en formato IEEE: se entrega junto con el proyecto
 
-Se implementan **11 de las 20 historias (55%)**, incluidas **las 10 de prioridad alta**.
-
-| Historia | Funcionalidad | Integrante | Estado |
-| HU1 | Registro e inicio de sesión | Susana | Implementada |
-| HU3 | Catálogo y búsqueda por nombre y categoría | Camila | Implementada |
-| HU4 | Detalle del producto (con "Agotado") | Camila | Implementada |
-| HU5 | Filtros combinados (categoría, tipo de piel y precio) | Camila | Implementada |
-| HU6 | Agregar productos al carrito | Britzel | Implementada |
-| HU7 | Ver y modificar el carrito | Britzel | Implementada |
-| HU8 | Realizar pedido con rebajo de existencias | Britzel | Implementada |
-| HU15 | Administración de productos con imagen (JPG/PNG, máx. 2 MB) | Britzel | Implementada |
-| HU16 | Administración de categorías | Geovanna | Implementada |
-| HU17 | Inventario con alerta de existencias bajas | Susana | Implementada |
-| HU18 | Estados del pedido y cancelación con devolución de existencias | Britzel | Implementada |
-
-**Pendiente para el Avance 3:** HU2, HU9, HU10, HU11, HU12, HU13, HU14, HU19 y HU20.
-
-## Cómo ejecutar
-
-**Requisitos:** JDK 21 o superior, MySQL 8 (local o en Aiven) y NetBeans (o un IDE con Maven).
-
-1. Clonar el repositorio (rama `main`):
-
-       git clone https://github.com/Cam1409g/cosmi.git
-
-2. Ejecutar `src/main/resources/creaTablas.sql` con un usuario administrador de MySQL. Crea la base `cosmi`, el usuario `usuario_cosmi`, las tablas y los datos de prueba.
-3. Revisar en `application.properties` la URL de la base de datos y la clave de `usuario_cosmi`.
-4. Colocar la llave de Firebase en `src/main/resources/firebase/` con el nombre indicado en `firebase.json.file`. Por seguridad no está en el repositorio; se solicita al equipo.
-5. Abrir el proyecto en NetBeans y ejecutarlo (Run).
-6. Entrar a http://localhost:8080
-
-### Usuarios de prueba
-
-| Usuario | Correo | Contraseña |
-|---|---|---|
-| Administrador | admin@cosmi.com | admin123 |
-| Cliente | cliente@cosmi.com | cliente123 |
-
-## Enlaces
-
-- Prototipo en Figma: Prop-Cosmi
-- Video de defensa del Avance 2: pendiente
-
-Firmado: Reyes Jiménez Britzel Valeria, Castro Sánchez Geovanna Jazmín, Rodríguez Marchena Camila María, Fallas Fallas María Susana. 5-11-2026.
+Hecho por Britzel, Geovanna, Camila y Susana · Diciembre 2026
