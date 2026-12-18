@@ -313,38 +313,3 @@ progress.barra::-moz-progress-bar { background: var(--bordo); border-radius: 999
     .cosmi-nav { height: auto; padding: 14px 0; }
     .carrito-item { flex-wrap: wrap; }
 }
-
-.producto-card { position: relative; }
-.producto-link { display: block; color: inherit; }
-.producto-link:hover { color: inherit; }
-.corazon-form { position: absolute; right: 12px; bottom: 14px; margin: 0; }
-.corazon { background: none; border: 0; padding: 2px 4px; font-size: 20px; line-height: 1; color: var(--bordo); cursor: pointer; }
-.corazon:hover, .corazon.activo { color: var(--bordo); transform: scale(1.1); }
-
-.comprar-fila { display: flex; gap: 10px; align-items: center; }
-.comprar-fila .comprar { flex: 1; display: flex; gap: 10px; align-items: center; margin: 0; }
-.comprar-fila .comprar .btn-cosmi { flex: 1; }
-.comprar-fila > form:not(.comprar) { margin: 0; }
-.btn-favorito { background: var(--white); border: 1px solid var(--bordo); color: var(--bordo); border-radius: 999px;
-    padding: 12px 22px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.btn-favorito:hover, .btn-favorito.activo { background: var(--rosa-bg); }
-
-.seccion-titulo { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
-.fav-card { display: flex; gap: 14px; align-items: flex-start; background: var(--white); border: 1px solid var(--borde-card);
-    border-radius: 12px; padding: 12px; height: 100%; }
-.fav-foto { flex: 0 0 60px; width: 60px; height: 60px; border-radius: 8px; background: var(--placeholder); overflow: hidden; }
-.fav-foto img { width: 100%; height: 100%; object-fit: cover; }
-.fav-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.fav-info form { margin: 0; }
-.fav-nombre { font-size: 14px; font-weight: 600; color: var(--ink); }
-.fav-precio { font-size: 13px; }
-.fav-accion { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--bordo); cursor: pointer; }
-.fav-accion:hover { text-decoration: underline; }
-.fav-info .link-peligro { font-size: 13px; }
-
-.idioma { display: inline-flex; gap: 2px; border: 1px solid var(--borde-card); border-radius: 999px; padding: 2px; }
-.idioma a { font-size: 12px !important; font-weight: 600; color: var(--muted) !important; padding: 3px 9px; border-radius: 999px; }
-.idioma a.activo { background: var(--ink); color: var(--white) !important; }
-.idioma-admin { margin: 18px 14px 0; border-color: #4a3f42; }
-.idioma-admin a { color: #f3ece9 !important; }
-.idioma-admin a.activo { background: #f3ece9; color: var(--ink) !important; }

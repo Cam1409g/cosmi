@@ -3,9 +3,9 @@ package com.cosmi.controller;
 import com.cosmi.domain.Categoria;
 import com.cosmi.service.CategoriaService;
 import jakarta.validation.Valid;
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -49,7 +49,7 @@ public class CategoriaController {
                 mensaje = "categoria.error05";
             }
         }
-        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
+        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));
         return "redirect:/categoria/listado";
     }
 
@@ -68,7 +68,7 @@ public class CategoriaController {
             titulo = "error";
             mensaje = "categoria.error06";
         }
-        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
+        redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));
         return "redirect:/categoria/listado";
     }
 }

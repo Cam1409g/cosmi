@@ -4,6 +4,7 @@ import com.cosmi.domain.EstadoPedido;
 import com.cosmi.domain.Pedido;
 import com.cosmi.service.PedidoService;
 import com.cosmi.service.UsuarioService;
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.security.core.Authentication;
@@ -15,9 +16,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.springframework.context.i18n.LocaleContextHolder;
 
 // Pedidos: listado, estado y cancelación (ADMIN) y "Mis pedidos" (CLIENTE).
+// Cada ruta se protege con su rol en la tabla ruta.
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/pedido")
@@ -69,7 +70,7 @@ public class PedidoController {
             mensaje = "pedido.error.general";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
+                messageSource.getMessage(mensaje, null, Locale.getDefault()));
         return "redirect:/pedido/listado?id=" + idPedido;
     }
 
@@ -91,7 +92,7 @@ public class PedidoController {
             mensaje = "pedido.error.general";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
+                messageSource.getMessage(mensaje, null, Locale.getDefault()));
         return "redirect:/pedido/listado?id=" + idPedido;
     }
 

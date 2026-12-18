@@ -1,53 +1,79 @@
-<!-- 1 Fragmento con la página "Mis favoritos" (HU12): menú del cliente y la lista -->
-<section th:fragment="misFavoritos" class="container pagina">
-    <div class="row g-4">
-        <div class="col-md-3">
-            <nav th:replace="~{usuario/fragmentos :: menuCliente('favoritos')}"></nav>
-        </div>
-        <div class="col-md-9">
-            <h1 class="mb-3">[[#{favorito.titulo}]]</h1>
-            <section th:replace="~{general/fragmentos :: mensajes}"></section>
 
-            <!-- Sin favoritos -->
-            <section th:if="${favoritos.empty}" class="cosmi-card text-center py-5">
-                <h2 class="h4">[[#{favorito.vacio}]]</h2>
-                <p class="text-muted mx-auto" style="max-width: 420px;">[[#{favorito.vacioTexto}]]</p>
-                <a th:href="@{/consultas/listado}" class="btn-cosmi">[[#{favorito.irCatalogo}]]</a>
-            </section>
+<!-- Fragmento #1 con el listado de productos favoritos (HU12) -->
+<section th:fragment="listadoFavoritos">
 
-            <th:block th:unless="${favoritos.empty}">
-                <section th:replace="~{favorito/fragmentos :: lista(true)}"></section>
-            </th:block>
-        </div>
+    <h1 class="mb-3">Mis favoritos</h1>
+
+    <section th:replace="~{general/fragmentos :: mensajes}"></section>
+
+    <!-- Cuando el cliente todavía no tiene favoritos -->
+    <div th:if="${favoritos.empty}" class="cosmi-card vacio">
+        <h2>No tienes productos favoritos</h2>
+        <p>Explora nuestro catálogo y guarda los productos que más te gusten.</p>
+        <a th:href="@{/consultas/listado}" class="btn-cosmi">
+            Ver catálogo
+        </a>
     </div>
-</section>
 
-<!-- 2 Fragmento con las tarjetas pequeñas de favoritos (Figma: Perfil > Mis favoritos).
-     conQuitar = true muestra también el botón para quitarlo de la lista -->
-<section th:fragment="lista(conQuitar)" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
-    <div class="col" th:each="f : ${favoritos}">
-        <div class="fav-card">
-            <a th:href="@{/consultas/detalle/{id}(id=${f.producto.idProducto})}" class="fav-foto">
-                <img th:if="${f.producto.imagen != null}" th:src="${f.producto.imagen}" th:alt="${f.producto.nombre}"/>
-            </a>
-            <div class="fav-info">
-                <a th:href="@{/consultas/detalle/{id}(id=${f.producto.idProducto})}" class="fav-nombre">[[${f.producto.nombre}]]</a>
-                <span class="fav-precio">[[${#numbers.formatCurrency(f.producto.precio)}]]</span>
+    <!-- Cuando el cliente tiene productos favoritos -->
+    <div th:unless="${favoritos.empty}"
+         class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
 
-                <!-- Agregar al carrito, o "Agotado" si no hay existencias -->
-                <form th:if="${f.producto.existencias > 0}" th:action="@{/carrito/agregar}" method="post">
-                    <input type="hidden" name="idProducto" th:value="${f.producto.idProducto}"/>
+        <div class="col" th:each="favorito : ${favoritos}">
+            <div class="producto-card">
+
+                <a th:href="@{/consultas/detalle/{id}(id=${favorito.producto.idProducto})}">
+                    <div class="producto-foto">
+                        <img th:if="${favorito.producto.imagen != null}"
+                             th:src="${favorito.producto.imagen}"
+                             th:alt="${favorito.producto.nombre}"/>
+                    </div>
+
+                    <div class="producto-info">
+                        <span class="producto-etiqueta">
+                            [[${favorito.producto.marca}]]
+                        </span>
+
+                        <span class="producto-nombre">
+                            [[${favorito.producto.nombre}]]
+                        </span>
+
+                        <span class="producto-precio">
+                            [[${#numbers.formatCurrency(favorito.producto.precio)}]]
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Agregar al carrito -->
+                <form th:if="${favorito.producto.existencias > 0}"
+                      th:action="@{/carrito/agregar}" method="post">
+
+                    <input type="hidden" name="idProducto"
+                           th:value="${favorito.producto.idProducto}"/>
+
                     <input type="hidden" name="cantidad" value="1"/>
-                    <button type="submit" class="fav-accion">[[#{detalle.agregarCarrito}]]</button>
-                </form>
-                <span th:if="${f.producto.existencias == 0}" class="producto-agotado">[[#{producto.agotado}]]</span>
 
-                <form th:if="${conQuitar}" th:action="@{/favorito/eliminar}" method="post">
-                    <input type="hidden" name="idProducto" th:value="${f.producto.idProducto}"/>
-                    <button type="submit" class="link-peligro">[[#{favorito.quitar}]]</button>
+                    <button type="submit" class="btn-cosmi w-100">
+                        Agregar al carrito
+                    </button>
                 </form>
+
+                <div th:if="${favorito.producto.existencias == 0}"
+                     class="aviso aviso-error">
+                    Producto agotado
+                </div>
+
+                <!-- Eliminar de favoritos -->
+                <form th:action="@{/favorito/eliminar}" method="post">
+                    <input type="hidden" name="idProducto"
+                           th:value="${favorito.producto.idProducto}"/>
+
+                    <button type="submit" class="btn-quitar w-100">
+                        Quitar de favoritos
+                    </button>
+                </form>
+
             </div>
         </div>
     </div>
 </section>
-

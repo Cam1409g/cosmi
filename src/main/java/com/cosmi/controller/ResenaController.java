@@ -2,9 +2,9 @@ package com.cosmi.controller;
 
 import com.cosmi.service.ResenaService;
 import com.cosmi.service.UsuarioService;
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -34,10 +34,10 @@ public class ResenaController {
         try {
             resenaService.guardar(idUsuario, idProducto, calificacion, comentario);
             redirectAttributes.addFlashAttribute("resenaOk",
-                    messageSource.getMessage("resena.guardada", null, LocaleContextHolder.getLocale()));
+                    messageSource.getMessage("resena.guardada", null, Locale.getDefault()));
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("resenaError",
-                    messageSource.getMessage(e.getMessage(), null, LocaleContextHolder.getLocale()));
+                    messageSource.getMessage(e.getMessage(), null, Locale.getDefault()));
         }
         return "redirect:/consultas/detalle/" + idProducto;
     }

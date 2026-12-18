@@ -2,10 +2,9 @@ package com.cosmi.controller;
 
 import com.cosmi.service.ReporteService;
 import java.time.LocalDate;
-
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -40,7 +39,7 @@ public class ReporteController {
 
         if (desde.isAfter(hasta)) {
             model.addAttribute("errorFechas",
-                    messageSource.getMessage("reporte.error.fechas", null, LocaleContextHolder.getLocale()));
+                    messageSource.getMessage("reporte.error.fechas", null, Locale.getDefault()));
             return "reporte/listado";
         }
         model.addAttribute("totalVendido", reporteService.totalVendido(desde, hasta));

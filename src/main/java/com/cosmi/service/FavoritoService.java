@@ -5,8 +5,6 @@ import com.cosmi.repository.FavoritoRepository;
 import com.cosmi.repository.ProductoRepository;
 import com.cosmi.repository.UsuarioRepository;
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,47 +17,48 @@ public class FavoritoService {
     private final ProductoRepository productoRepository;
     private final UsuarioRepository usuarioRepository;
 
-    // HU12: favoritos del cliente
+    // HU12: consultar los favoritos de un cliente
     @Transactional(readOnly = true)
     public List<Favorito> getFavoritos(Integer idUsuario) {
-        return favoritoRepository.findByUsuarioIdUsuarioOrderByIdFavoritoDesc(idUsuario);
+        return favoritoRepository.findByUsuario_IdUsuario(idUsuario);
     }
 
-    // HU12: solo los id de los productos favoritos (para pintar los corazones del catálogo)
+    // HU12: comprobar si un producto ya está en favoritos
     @Transactional(readOnly = true)
-    public Set<Integer> getIdsFavoritos(Integer idUsuario) {
-        return getFavoritos(idUsuario).stream()
-                .map(f -> f.getProducto().getIdProducto())
-                .collect(Collectors.toSet());
+    public boolean yaEsFavorito(Integer idUsuario, Integer idProducto) {
+        return favoritoRepository.existsByUsuario_IdUsuarioAndProducto_IdProducto(
+                idUsuario, idProducto);
     }
 
-    // HU12: saber si un producto ya es favorito
-    @Transactional(readOnly = true)
-    public boolean esFavorito(Integer idUsuario, Integer idProducto) {
-        return favoritoRepository.existsByUsuarioIdUsuarioAndProductoIdProducto(idUsuario, idProducto);
-    }
-
-    // HU12: si el producto ya es favorito lo quita; si no, lo agrega.
-    // Devuelve true si quedó agregado y false si se quitó.
+    // HU12: agregar un producto a favoritos
     @Transactional
-    public boolean alternar(Integer idUsuario, Integer idProducto) {
-        if (esFavorito(idUsuario, idProducto)) {
-            quitar(idUsuario, idProducto);
+    public boolean agregar(Integer idUsuario, Integer idProducto) {
+
+        if (yaEsFavorito(idUsuario, idProducto)) {
+            eliminar(idUsuario, idProducto);
             return false;
         }
+
         Favorito favorito = new Favorito();
-        favorito.setUsuario(usuarioRepository.findById(idUsuario)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado.")));
-        favorito.setProducto(productoRepository.findById(idProducto)
-                .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado.")));
+
+        favorito.setUsuario(
+                usuarioRepository.findById(idUsuario)
+                        .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado."))
+        );
+
+        favorito.setProducto(
+                productoRepository.findById(idProducto)
+                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado."))
+        );
+
         favoritoRepository.save(favorito);
         return true;
     }
 
     // HU12: quitar un producto de favoritos
     @Transactional
-    public void quitar(Integer idUsuario, Integer idProducto) {
-        favoritoRepository.deleteByUsuarioIdUsuarioAndProductoIdProducto(idUsuario, idProducto);
+    public void eliminar(Integer idUsuario, Integer idProducto) {
+        favoritoRepository.deleteByUsuario_IdUsuarioAndProducto_IdProducto(
+                idUsuario, idProducto);
     }
 }
-

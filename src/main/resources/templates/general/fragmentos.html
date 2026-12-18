@@ -20,8 +20,7 @@
             <a th:href="@{/consultas/listado}" th:classappend="${seccion == 'catalogo'} ? 'activo'">[[#{plantilla.catalogo}]]</a>
             <th:block sec:authorize="isAuthenticated()">
                 <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/inventario/listado}">[[#{plantilla.admin}]]</a>
-                <a sec:authorize="hasRole('CLIENTE')" th:href="@{/favorito/misFavoritos}"
-                   th:classappend="${seccion == 'favoritos'} ? 'activo'">[[#{plantilla.favoritos}]]</a>
+                <!-- Favoritos: se agrega cuando Geovanna termine la HU12 -->
                 <a th:href="@{/pedido/misPedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">[[#{plantilla.misPedidos}]]</a>
                 <a th:href="@{/usuario/perfil}" th:classappend="${seccion == 'perfil'} ? 'activo'">[[#{plantilla.saludo}]] [[${session.nombreUsuario}]]</a>
             </th:block>
@@ -30,11 +29,6 @@
             <a th:href="@{/carrito/listado}" class="btn-carrito">
                 [[#{plantilla.carrito}]] ([[${session.carrito != null ? session.carrito.size() : 0}]])
             </a>
-            <!-- Selector de idioma: cambia el idioma de toda la sesión (?lang=) -->
-            <span class="idioma" th:title="#{plantilla.idioma}">
-                <a href="?lang=es_CR" th:classappend="${#locale.language == 'es'} ? 'activo'">ES</a>
-                <a href="?lang=en_CR" th:classappend="${#locale.language == 'en'} ? 'activo'">EN</a>
-            </span>
         </nav>
     </div>
 </header>
@@ -47,4 +41,3 @@
     <div th:if="${error != null}" class="aviso aviso-error" role="alert">[[${error}]]</div>
     <div th:if="${todoOk != null}" class="aviso aviso-ok" role="status">[[${todoOk}]]</div>
 </section>
-

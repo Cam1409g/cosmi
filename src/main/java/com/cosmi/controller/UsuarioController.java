@@ -1,10 +1,9 @@
 package com.cosmi.controller;
 
-import org.springframework.context.i18n.LocaleContextHolder;
 import com.cosmi.domain.Usuario;
-import com.cosmi.service.FavoritoService;
 import com.cosmi.service.UsuarioService;
 import jakarta.validation.Valid;
+import java.util.Locale;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
@@ -24,7 +23,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-    private final FavoritoService favoritoService;
     private final MessageSource messageSource;
 
     // http://localhost:8080/usuario/perfil
@@ -41,13 +39,13 @@ public class UsuarioController {
         if (bindingResult.hasErrors()) {
             // Redirige al formulario de modificación para mostrar errores
             redirectAttributes.addFlashAttribute("error",
-                    messageSource.getMessage("usuario.error04", null, LocaleContextHolder.getLocale()));
+                    messageSource.getMessage("usuario.error04", null, Locale.getDefault()));
             return "redirect:/usuario/modificar/" + usuario.getIdUsuario();
         }
         usuarioService.actualizarPerfil(usuario);
         redirectAttributes.addFlashAttribute("todoOk",
                 messageSource.getMessage("perfil.guardado",
-                        null, LocaleContextHolder.getLocale()));
+                        null, Locale.getDefault()));
         return "redirect:/usuario/modificar/" + usuario.getIdUsuario();
     }
 
@@ -57,14 +55,12 @@ public class UsuarioController {
         Optional<Usuario> usuarioOpt = usuarioService.getUsuario(idUsuario);
         if (usuarioOpt.isEmpty()) {
             redirectAttributes.addFlashAttribute("error",
-                    messageSource.getMessage("usuario.error01", null, LocaleContextHolder.getLocale()));
+                    messageSource.getMessage("usuario.error01", null, Locale.getDefault()));
             return "redirect:/";
         }
         Usuario usuario = usuarioOpt.get();
         usuario.setContrasena("");
         model.addAttribute("usuario", usuario);
-        //HU12: en el perfil se muestran los favoritos (como en Figma)
-        model.addAttribute("favoritos", favoritoService.getFavoritos(idUsuario));
         return "/usuario/modifica";
     }
 
@@ -100,7 +96,7 @@ public class UsuarioController {
             mensaje = "adminUsuario.error.general";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
+                messageSource.getMessage(mensaje, null, Locale.getDefault()));
         return "redirect:/usuario/listado";
     }
 
@@ -124,11 +120,8 @@ public class UsuarioController {
             mensaje = "adminUsuario.error.general";
         }
         redirectAttributes.addFlashAttribute(titulo,
-                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
+                messageSource.getMessage(mensaje, null, Locale.getDefault()));
         return "redirect:/usuario/listado";
     }
 }
-
-
-
 

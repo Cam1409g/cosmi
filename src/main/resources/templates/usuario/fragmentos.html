@@ -41,35 +41,15 @@
                 <div th:if="${error != null}" class="aviso aviso-error">[[${error}]]</div>
                 <button type="submit" class="btn-cosmi">[[#{perfil.guardar}]]</button>
             </form>
-
-            <!-- HU12: favoritos debajo del perfil (Figma: Perfil) -->
-            <th:block th:unless="${favoritos == null or favoritos.empty}">
-                <h2 class="seccion-titulo mt-4">[[#{favorito.titulo}]]</h2>
-                <section th:replace="~{favorito/fragmentos :: lista(false)}"></section>
-            </th:block>
         </div>
     </div>
 </section>
 
-
 <!-- 2 Fragmento del menú lateral del cliente -->
 <nav th:fragment="menuCliente(seccion)" class="menu-cliente">
-    <a th:href="@{/usuario/perfil}"
-       th:classappend="${seccion == 'perfil'} ? 'activo'">
-        [[#{usuario.perfil}]]
-    </a>
-
-    <a th:href="@{/pedido/misPedidos}"
-       th:classappend="${seccion == 'pedidos'} ? 'activo'">
-        [[#{plantilla.misPedidos}]]
-    </a>
-
-    <!-- HU12: Mis favoritos -->
-    <a th:href="@{/favorito/misFavoritos}"
-       th:classappend="${seccion == 'favoritos'} ? 'activo'">
-        [[#{favorito.titulo}]]
-    </a>
-
+    <a th:href="@{/usuario/perfil}" th:classappend="${seccion == 'perfil'} ? 'activo'">[[#{usuario.perfil}]]</a>
+    <a th:href="@{/pedido/misPedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">[[#{plantilla.misPedidos}]]</a>
+    <!-- Mis favoritos: se agrega cuando Geovanna termine la HU12 -->
     <form method="post" th:action="@{/logout}">
         <button type="submit">[[#{sidebar.cerrarSesion}]]</button>
     </form>
@@ -132,4 +112,3 @@
         </table>
     </div>
 </section>
-
